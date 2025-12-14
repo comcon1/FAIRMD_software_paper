@@ -1,0 +1,403 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%This is the LaTeX ARTICLE template for RSC journals
+%Copyright The Royal Society of Chemistry 2016
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[twoside,twocolumn,9pt]{article}
+\usepackage{extsizes}
+\usepackage[super,sort&compress,comma]{natbib} 
+\usepackage[version=3]{mhchem}
+\usepackage[left=1.5cm, right=1.5cm, top=1.785cm, bottom=2.0cm]{geometry}
+\usepackage{balance}
+\usepackage{mathptmx}
+\usepackage{sectsty}
+\usepackage{graphicx} 
+\usepackage{lastpage}
+\usepackage[format=plain,justification=justified,singlelinecheck=false,font={stretch=1.125,small,sf},labelfont=bf,labelsep=space]{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{fnpos}
+\usepackage[english]{babel}
+\addto{\captionsenglish}{%
+  \renewcommand{\refname}{References}
+}
+\usepackage{array}
+\usepackage{droidsans}
+%\usepackage{opensans}
+%\usepackage{charter}
+\usepackage[T1]{fontenc}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{setspace}
+\usepackage[compact]{titlesec}
+\usepackage{hyperref}
+\usepackage{cleveref}
+%%%Please don't disable any packages in the preamble, as this may cause the template to display incorrectly.%%%
+
+\usepackage{enumitem}
+\usepackage{soulutf8}
+\usepackage{lineno}
+
+
+\usepackage{epstopdf}%This line makes .eps figures into .pdf - please comment out if not required.
+
+\definecolor{cream}{RGB}{222,217,201}
+
+% possible to add preamble to bibliography
+% \def\bibpreamble{}
+
+
+\begin{document}
+
+\pagestyle{fancy}
+\thispagestyle{plain}
+\fancypagestyle{plain}{
+%%%HEADER%%%
+\renewcommand{\headrulewidth}{0pt}
+}
+%%%END OF HEADER%%%
+
+%%%PAGE SETUP - Please do not change any commands within this section%%%
+\makeFNbottom
+\makeatletter
+\renewcommand\LARGE{\@setfontsize\LARGE{15pt}{17}}
+\renewcommand\Large{\@setfontsize\Large{12pt}{14}}
+\renewcommand\large{\@setfontsize\large{10pt}{12}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{7pt}{10}}
+\makeatother
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand\footnoterule{\vspace*{1pt}% 
+\color{cream}\hrule width 3.5in height 0.4pt \color{black}\vspace*{5pt}} 
+\setcounter{secnumdepth}{5}
+
+\makeatletter 
+\renewcommand\@biblabel[1]{#1}            
+\renewcommand\@makefntext[1]% 
+{\noindent\makebox[0pt][r]{\@thefnmark\,}#1}
+\makeatother 
+\renewcommand{\figurename}{\small{Fig.}~}
+\sectionfont{\sffamily\Large}
+\subsectionfont{\normalsize}
+\subsubsectionfont{\bf}
+\setstretch{1.125} %In particular, please do not alter this line.
+\setlength{\skip\footins}{0.8cm}
+\setlength{\footnotesep}{0.25cm}
+\setlength{\jot}{10pt}
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+\titlespacing*{\subsection}{0pt}{15pt}{1pt}
+%%%END OF PAGE SETUP%%%
+
+%%%FOOTER%%%
+\fancyfoot{}
+\fancyfoot[LO,RE]{\vspace{-7.1pt}\includegraphics[height=9pt]{head_foot/LF}}
+\fancyfoot[CO]{\vspace{-7.1pt}\hspace{13.2cm}\includegraphics{head_foot/RF}}
+\fancyfoot[CE]{\vspace{-7.2pt}\hspace{-14.2cm}\includegraphics{head_foot/RF}}
+\fancyfoot[RO]{\footnotesize{\sffamily{1--\pageref{LastPage} ~\textbar  \hspace{2pt}\thepage}}}
+\fancyfoot[LE]{\footnotesize{\sffamily{\thepage~\textbar\hspace{3.45cm} 1--\pageref{LastPage}}}}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt} 
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\arrayrulewidth}{1pt}
+\setlength{\columnsep}{6.5mm}
+\setlength\bibsep{1pt}
+%%%END OF FOOTER%%%
+
+%%%FIGURE SETUP - please do not change any commands within this section%%%
+\makeatletter 
+\newlength{\figrulesep} 
+\setlength{\figrulesep}{0.5\textfloatsep} 
+
+\newcommand{\topfigrule}{\vspace*{-1pt}% 
+\noindent{\color{cream}\rule[-\figrulesep]{\columnwidth}{1.5pt}} }
+
+\newcommand{\botfigrule}{\vspace*{-2pt}% 
+\noindent{\color{cream}\rule[\figrulesep]{\columnwidth}{1.5pt}} }
+
+\newcommand{\dblfigrule}{\vspace*{-1pt}% 
+\noindent{\color{cream}\rule[-\figrulesep]{\textwidth}{1.5pt}} }
+
+\makeatother
+%%%END OF FIGURE SETUP%%%
+
+%%%TITLE, AUTHORS AND ABSTRACT%%%
+\twocolumn[
+  \begin{@twocolumnfalse}
+{\includegraphics[height=30pt]{head_foot/journal_name}\hfill\raisebox{0pt}[0pt][0pt]{\includegraphics[height=55pt]{head_foot/RSC_LOGO_CMYK}}\\[1ex]
+\includegraphics[width=18.5cm]{head_foot/header_bar}}\par
+\vspace{1em}
+\sffamily
+\begin{tabular}{m{4.5cm} p{13.5cm} }
+
+\includegraphics{head_foot/DOI} & \noindent\LARGE{\textbf{
+FAIRMD Lipids Project: \newline
+Open-Source Integration of Simulations and Experiments on Lipid Bilayers
+$^\dag$
+}} \\
+\vspace{0.3cm} & \vspace{0.3cm} \\
+ & \noindent\large{
+Hanne S. Antila,\textit{$^a$} 
+Korbinian M. Bösl,\textit{$^z$}
+Pavel Buslaev,\textit{$^b$}
+Michael Dondrup,\textit{$^z$}
+Rebeca Garcia-Fandino,\textit{$^x$}
+Julianne Hoeflich,\textit{$^c$}
+Batuhan Kav,
+Patrik Kula,\textit{$^w$}
+Philip Loche,\textit{$^d$}
+Markus S. Miettinen,\textit{$^z$}
+O.H. Samuli Ollila,\textit{$^y$}
+Ángel Piñeiro,\textit{$^x$}
+Magnus-Elias Sletten,\textit{$^c$}
+Fabián Suárez-Lestón,\textit{$^x$}
+ and 
+Alexey M. Nesterenko\textit{$^z$}}$^{\ast}$ \\
+
+\includegraphics{head_foot/dates} & \noindent\normalsize{
+%50-250 w; currently 212 w
+The FAIRMD Lipids Project (formerly NMRlipids Databank) is a platform that integrates experimental data with molecular simulations of lipid bilayers, providing an integrative approach in structural chemistry of artificial biomembranes [Kiirikki \textit{et al., Nat. Comm.}, 2024, \textbf{15}, 1136]. Publicly available simulations are processed into \textit{computed properties}, which are then stored and compared to the corresponding properties extracted from the experimental datasets.
+Here, we report the next development milestone of the project, which is now published as a ready-to-use package \texttt{fairmd-lipids}. We describe briefly IT solutions providing the project functionality that enables stable and effective work with the repository by utilizing mostly publicly available services.
+From this version, the Databank includes dielectric and water orientational profiles by integration with \href{https://www.maicos-analysis.org/}{MAICoS} analysis module.
+Our architecture can be easily expanded to cover different types of systems. The only requirement is to have a clear procedure for extracting the experimentally measured property from a simulation. We demonstrate here such an expansion of Databank to lipid monolayers.
+An essential outcome of the Databank is the provision of high-quality datasets on lipid bilayers, which can be utilized for training and testing machine-learning models. FAIRMD Lipids handles metadata for all molecules, which brings proper annotation for all datasets. From this version, Databank-provided datasets have an additional cheminformatical dimension, allowing the exploration of structure-functional relationships.
+} \\
+\end{tabular}
+
+ \end{@twocolumnfalse} \vspace{0.6cm}
+
+  ]
+%%%END OF TITLE, AUTHORS AND ABSTRACT%%%
+
+%%%FONT SETUP - please do not change any commands within this section
+\renewcommand*\rmdefault{bch}\normalfont\upshape
+\rmfamily
+\section*{}
+\vspace{-1cm}
+
+
+%%%FOOTNOTES%%%
+\footnotetext{
+\textit{$^{\ast}$~Corresponding author. e-mails: aleksei.nesterenko@uib.no, comcon1@protonmail.com}
+}
+\footnotetext{
+\textit{$^z$~Computational Biology Unit, Department of Informatics, University of Bergen, Thormøhlensgate 55, Bergen, N-5008, Norway. }
+}
+\footnotetext{\dag~Supplementary Information available --- DOI:00.0000/00000000.}
+
+%%%END OF FOOTNOTES%%%
+
+\onecolumn
+\linenumbers
+
+\section{Introduction}
+
+\hl{An introduction should 'set the scene' of the work. It should clearly explain both the nature of the problem under investigation and its background. It should start off general and then focus in to the specific research question you are investigating.
+The target paper which I have in mind to steal some pieces of ideas is the following:}
+{\href{https://pubs.rsc.org/en/content/articlelanding/2024/dd/d4dd00039k}{OPTIMADE API}}
+
+\hl{cite PDB}
+
+\hl{cite MDDB stuff}
+
+\clearpage
+\section{Databank internal organisation}
+
+\subsection{Global architecture}
+
+The project is organized into GitHub repositories to separate processing packages: 
+
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item Core API and CLI: \texttt{NMRlipids/FAIRMD\_lipids}
+    \item upload-portal: \texttt{NMRlipids/UploadPortal}
+    \item intermediate repository: \texttt{NMRlipids/UserData}
+    \item production repository: \texttt{NMRlipids/BilayerData}
+    \item Web-portal: \texttt{NMRlipids/BilayerUI\_laravel}
+\end{enumerate}
+
+The main repository, \texttt{NMRlipids/FAIRM\_lipids}, stores the codebase of the databank infrastructure, which includes API, CLI, and development scripts for CI/CD pipelines. The production database with curated experiments and simulations is stored in \texttt{NMRlipids/BilayerData} hosts. The auxiliary repository \texttt{UserData} receives systems from the upload-portal, processes them using a cloud runner, and passes them to the main database \texttt{BilayerData} (\Cref{fig:simuDF}). Data can be accessed by the API via \texttt{fairmd.lipids} package or via a Web Portal (\url{https://databank.nmrlipids.fi}). 
+
+The current structure effectively separates data management from data storage, in contrast to the previous version (archived in \texttt{NMRlipids/MuseumDatabank}), where data and code were mixed inside a single Git repository~\cite{Kiirikki2024OverlayAll}.
+This segregation separates intellectual property rights, authors' contributions, and maintenance.
+
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/simu-flow.pdf}
+    \caption{
+    \textbf{Life cycle of simulation in the databank: from addition to website.}
+    Two moderation steps are required: before the cloud processing and before merging into the main branch of the BilayerData repository.
+    }
+    \label{fig:simuDF}
+\end{figure}
+
+Project is continuously deployed: it is registered in the Python package index with the name \href{https://pypi.org/project/fairmd-lipids/}{fairmd-lipids}, it continuously deploys the documentation to \url{https://nmrlipids.github.io/FAIRMD\_lipids}. GitHub database \texttt{BilayerData} is synchronized nightly with the SQL database of the Web Portal, which is in turn deployed from the repository \texttt{NMRlipids/BilayerUI\_laravel}.
+
+As the code repository manages the databank infrastructure and logic, it apparently requires the data repository to have a very specific structure. For the first introduction, we included a minimal example (``a toy bank'') into a Python package to illustrate the expected data structure. This toy data is being actively used in project unit testing (see \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/miscsrc/unittesting.html}{testing documentation}).
+
+\clearpage
+\subsection{Data organization: an on-filesystem database} 
+
+The databank contains the following types of data:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \textbf{Experiments}, namely form factor data from Small-Angle X-ray Scattering (SAXS) experiments and order parameter data from $^1$H-$^{13}$C dipolar splitting or from $^2$H quadrupolar splitting NMR experiments;
+\item \textbf{MD simulations}, run by different engines using various force fields;
+\item \textbf{Molecules} included in the experimental and simulation compositions, along with atom namings in different force fields and detailed metadata for each.
+\end{enumerate}
+
+For storing the metadata, we use YAML format. All schemas for data are available from the documentation site:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/molecule_metadata.html#molmetadata-schema}{Molecule metadata}: contains Bioschema based on \texttt{MolecularEntity} described in \url{https://bioschemas.org}~\cite{gray2017bioschemas}, as well as internal codename, charge, chemical identifiers for the neutral parent (all groups neutralized except ones which cannot be neutral like quaternary ammonia)~\cite{Heller2015}, and IDs of the molecule in the other chemical databases and lipid databases: SwissLipids~\cite{Aimo2015} and LIPID MAPS~\cite{Conroy2024}.
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/experiment_metadata.html}{Experiment metadata} (both NMR and SAXS experiments are described): contains composition about the sample, namely, membrane and solution composition, temperature and pH, as well as sample preparation details and method measurement details.
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/simulation_metadata.html}{Simulation metadata}: contains system composition, details of the force fields, atom naming, temperature and link to raw trajectories. 
+\end{enumerate}
+
+For storing values, we use JSON format. For OP data, we store only the OP value for every assigned atom. For scattering experiments, we store the form-factor curve. For MD simulation, we store so-called `precomputed properties', which are currently the following ones:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item Area per molecule
+    \item Electron density profile (for lipid part and water part), computed by MAICoS~\cite{loche:hal-04834788v1}
+    \item Thickness (derivative of density profile)
+    \item OP values for each molecule in membrane --- computed by internal, updated algorithm.
+    \item Form-factor curve (from density profile), computed by MAICoS
+    \item Equilibration time computed according to Buslaev \textit{et al.}, 2016~\cite{Buslaev2016}
+\end{enumerate}
+
+Additionally, we store quality data for both form factor and OP, which is computed if there is a matching experiment~\cite{Kiirikki2024OverlayAll}. Quality data are gathered into ranking tables (\hl{documentation piece (missing)}).
+
+FAIRMD Lipids is an \textit{overlay databank}, which means that raw data pieces are stored in third-party repositories. Currently, we support Zenodo~\cite{zenodoLink} \hl{and repositories working with the Dataverse API}~\cite{Crosas2011TheData}. The Databank itself stores \textit{only processed data} so that the current size of one record is less than 10~MB.
+
+\clearpage
+\subsection{Data-wrangling part}
+
+The FAIRMD Lipids Databank relies on robust data-wrangling processes to ensure that both experimental and simulation data are accessible, reliable, and interoperable. 
+In the end, the accumulated data can be converted into standardized, high-quality datasets that can be easily used for industrial, educational, or scientific purposes. The data-mining process is tailored separately for simulation and experimental data, reflecting the distinct nature and availability of these data sources.
+
+\begin{figure}[h]
+\centering
+  \includegraphics[width=14cm]{figures/dfd}
+  \caption{
+  \textbf{Data flow diagram of NMRlipids Databank.} All data pieces are divided into simulation-related (\textit{left}) and experiment-related (\textit{right}) blocks.
+  By green-filled boxes located outside the central area, we denote data provided by contributors manually and stored in the database. Pink-filled boxes located inside the polygon represent data pieces accumulated and stored inside the databank. Dashed arrows indicate that formatted experimental data are prepared by hand. Cycling nodes (\textit{a--c}) indicate automated procedures: (\textit{a}) simulation addition, (\textit{b}) compute properties, (\textit{c}) pairing and quality evaluation.
+  }
+  \label{fig:dataflow}
+\end{figure}
+
+\vspace{1mm}
+\textbf{For MD simulations}, the primary sources are raw MD trajectory files, which can be deposited either on Zenodo \hl{or within repositories compatible with the Dataverse ecosystem}. To initiate the mining process, the contributor is required to fill out a submission form that provides essential metadata and specifies all molecules present in the simulation. Once this information is complete and all molecules are recognized by the Databank, the subsequent mining and processing steps are fully automated via \href{https://nmrlipids.github.io/FAIRMD_lipids/latest/dbprograms.html#module-fairmd.lipids.bin.add_simulation}{fmdl\_add\_simulation} CLI. If a simulation contains molecules that are not yet defined in the Databank, additional manual work is required to define these new molecular entities before automation can proceed (see \href{https://nmrlipids.github.io/FAIRMD_lipids/latest/contrib/addingMolecule.html}{Adding a new molecule}). The Databank is designed to be inclusive: any simulation of lamellar systems is eligible for inclusion. The system is flexible enough to accommodate not only lipid-composed systems but also bilayers containing other membrane-associated molecules, such as surfactants---there are, for example, systems containing $\beta$-octyl-glycoside, dihexadecyldimethylammonium, and C20 n-alcane.
+
+The data-mining process \textbf{for experimental data} is currently more limited and assume both metadata and dataset to be explicitly added by a contributor. Unlike simulations, raw experimental data cannot be processed directly by the Databank. Instead, the experimentalist is responsible for pre-processing the data and converting it into a compatible format. Despite its importance for reproducibility, both raw and processed data are very rarely accessible for X-ray scattering data and NMR-derived data. We encourage the authors to provide raw data and the processing protocol but currently do not require it.
+
+\vspace{1mm}
+\textbf{Data curation} in the NMRlipids Databank is a semi-automated process: after the data-mining step, which include consistency check-ups under the shell, each new data submission is reviewed and approved by a designated member of the NMRlipids organization, who is responsible for verifying that metadata entries are correct and complete before the data is merged into the main branch (\hl{see Code-of-Conduct in \texttt{BilayerData} repository bd\#159}).
+
+\vspace{1mm}
+Metadata is automatically validated against JSON schema when new object is pull-requested --- it's applicable to both molecules, simulations, \hl{and experiments fmd\#386}.
+Quality control (QC) is integrated throughout the curation protocol. Automated validation steps include checks to ensure that the molecular mass matches the value computed from the provided InChI key, and that the mapping files are consistent and correctly formatted.
+For simulation data, additional protocol-specific validation is performed. For example, the equilibration time estimator tool (\hl{cite-PCA}) gives characteristic time which must be significantly smaller than simulation time.
+Where experimental data is available for comparison, the simulation results are also subjected to QC against experimental benchmarks.
+However, for simulations lacking experimental counterparts, comprehensive QC procedures are still under development.
+
+In summary, the data-curation workflow combines automated validation, human oversight, and protocol-specific QC tools to maintain the high quality of the collected data.
+
+\subsection{The interface}
+
+The project provides a programmatic access to filling and recomputing databank via \texttt{fairmd.lipids} python package and visuall access to the content of the databank via \url{https://databank.nmrlipids.fi} UI. 
+
+\paragraph*{API and CLI of \texttt{fairmd.lipids} package.}
+Additional interface is provided for uploading and recomputing simulations via \href{https://upload-portal.nmrlipids.fi}{FAIRMD Upload-Portal}.
+
+\section{Outcomes}
+\hl{The results should show up as dataset formations. }
+
+\subsection{Delivering high-quality datasets}
+
+\subsection{Force field ranker}
+
+\subsection{Monolayer expansion}
+
+The universal architecture 
+
+\section{Future perspectives}
+
+\begin{figure*}
+ \centering
+ \includegraphics[height=3cm]{example2}
+ \caption{A two-column figure.}
+ \label{fgr:example2col}
+\end{figure*}
+
+\begin{table}[h]
+\small
+  \caption{\ An example of a caption to accompany a table}
+  \label{tbl:example1}
+  \begin{tabular*}{0.48\textwidth}{@{\extracolsep{\fill}}lll}
+    \hline
+    Header one (units) & Header two & Header three \\
+    \hline
+    1 & 2 & 3 \\
+    4 & 5 & 6 \\
+    7 & 8 & 9 \\
+    10 & 11 & 12 \\
+    \hline
+  \end{tabular*}
+\end{table}
+
+Adding notes to tables can be complicated.  Perhaps the easiest method is to generate these manually.\footnote[4]{Footnotes should appear here. These might include comments relevant to but not central to the matter under discussion, limited experimental and spectral data, and crystallographic data.}
+
+\begin{table*}
+\small
+  \caption{\ An example of a caption to accompany a table \textendash\ table captions do not end in a full point}
+  \label{tbl:example2}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll}
+    \hline
+    Header one & Header two & Header three & Header four & Header five & Header six  & Header seven\\
+    \hline
+    1 & 2 & 3 & 4 & 5 & 6  & 7\\
+    8 & 9 & 10 & 11 & 12 & 13 & 14 \\
+    15 & 16 & 17 & 18 & 19 & 20 & 21\\
+    \hline
+  \end{tabular*}
+\end{table*}
+
+
+\section*{Conclusions}
+
+Transitioning from a community-driven initiative to a fully public resource, the FAIRMD Lipids Databank is positioned to become a standard platform for structural chemistry of biomembranes, accessible and usable in a variety of contexts. While previous version has demonstrated a large interest~\cite{Kiirikki2024OverlayAll}, its implementation served a narrow expert community. The current release broadens its reach through enhanced usability, a cleaner architecture, and a polished workflows. This workpackage centers on the development and maintenance of mature, well-documented software---now available as a PyPI package---supported by clear policies, standardized data schemes, regular releases, and an automated system for data addition. Complemented by a well-indexed website with thorough cross-linking to related lipid projects, the NMRlipids Databank institutionalizes best practices in lipid bilayer data management, significantly lowering the barrier to entry for new users and collaborators.
+
+The robust data flow at the core of the NMRlipids Databank has demonstrated its resilience and adaptability, remaining unchanged even through a series of major refactorings. By providing clear documentation, schemes, and code examples, we offer a reusable architectural template for related experiment-validated simulation repositories. The successful expansion to include lipid monolayer data---now maintained in a dedicated NMRlipids Monolayer Bank repository---highlights the system’s flexibility and scalability, establishing a practical model for future extensions and specialized databanks.
+
+By establishing data-wrangling procedures, the NMRlipids Databank now offers high-quality, annotated resources that meet the standards of leading chemistry data repositories. The availability of an API, along with continuously deliverable, ready-to-go datasets, lowers the threshold for entry into bilayer structural data. By integrating a cheminformatics dimension, the databank paves the way for machine learning studies that connect the atomistic structure of lipid bilayers' constituents with experimentally observed properties. This positions the NMRlipids Databank as a valuable and interoperable tool for the wider scientific and cheminformatics communities.
+
+\section*{Author contributions}
+\hl{Filled in Nov2025 according to author-written contribution strings.}
+
+\section*{Conflicts of interest}
+
+The authors declare the following financial interests/personal relationships, which may be considered as potential competing interests: Fabián Suárez-Lestón reports financial support provided by MD.USE Innovative Solutions S.L.
+
+\hl{Conflict for Pavel.}
+
+\section*{Data availability}
+
+The FAIRMD Project is open-source, but different parts are available under different licenses. CLI and API are openly available in the \href{https://github.com/NMRlipids/FAIRMD\_lipids}{NMRlipids/FairMD\_lipids} repository on GitHub under the GNU General Public License v3.0 (GPLv3). The curated data generated and analyzed in the project is accessible via the \href{https://github.com/NMRlipids/BilayersData}{NMRlipids/BilayersData} repository on GitHub, licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0). Lists of contributors for both projects are tracked in \texttt{AUTHORS.md} files. 
+
+Web components of the project are available in the \href{https://github.com/NMRlipids/UploadPortal}{NMRlipids/UploadPortal} and \href{https://github.com/NMRlipids/BilayerUI\_laravel}{NMRlipids/BilayerUI\_laravel} under MIT licenses.
+
+Source molecular dynamics trajectories referenced in our metadata catalogue are archived and freely available on Zenodo (links are provided for each individual system in the Databank).
+
+\section*{Acknowledgements}
+
+MSM was supported by the Trond Mohn Foundation (BFS2017TMT01). FSL thanks the Xunta de Galicia and the Axencia Galega de Innovación for his predoctoral contract (02\_IN606D\_2022\_2667887).
+
+Some computations and simulations were performed on resources provided by SIGMA2 --- the National Infrastructure for High-Performance Computing and Data Storage in Norway. We acknowledge Sigma2 AS, Norway, for awarding this project access to the LUMI supercomputer, owned by the EuroHPC Joint Undertaking, hosted by CSC (Finland) and the LUMI consortium through Sigma2 AS, Norway.
+
+%%%END OF MAIN TEXT%%%
+
+%The \balance command can be used to balance the columns on the final page if desired. It should be placed anywhere within the first column of the last page.
+
+\balance
+
+%If notes are included in your references you can change the title from 'References' to 'Notes and references' using the following command:
+%\renewcommand\refname{Notes and references}
+
+%%%REFERENCES%%%
+\bibliography{rsc} %You need to replace "rsc" on this line with the name of your .bib file
+\bibliographystyle{rsc} %the RSC's .bst file
+\end{document}
