@@ -17,6 +17,7 @@
 \usepackage{float}
 \usepackage{fancyhdr}
 \usepackage{fnpos}
+
 \usepackage[english]{babel}
 \addto{\captionsenglish}{%
   \renewcommand{\refname}{References}
@@ -30,6 +31,7 @@
 \usepackage{setspace}
 \usepackage[compact]{titlesec}
 \usepackage{hyperref}
+\usepackage{xr}
 \usepackage{cleveref}
 %%%Please don't disable any packages in the preamble, as this may cause the template to display incorrectly.%%%
 
@@ -37,13 +39,36 @@
 \usepackage{soulutf8}
 \usepackage{lineno}
 
+\usepackage{epstopdf}
 
-\usepackage{epstopdf}%This line makes .eps figures into .pdf - please comment out if not required.
-
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
 \definecolor{cream}{RGB}{222,217,201}
+\usepackage{listings}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
 
-% possible to add preamble to bibliography
-% \def\bibpreamble{}
+
+\externaldocument{supplementary}
 
 
 \begin{document}
@@ -121,7 +146,7 @@
 
 %%%TITLE, AUTHORS AND ABSTRACT%%%
 \twocolumn[
-  \begin{@twocolumnfalse}
+ % \begin{@twocolumnfalse}
 {\includegraphics[height=30pt]{head_foot/journal_name}\hfill\raisebox{0pt}[0pt][0pt]{\includegraphics[height=55pt]{head_foot/RSC_LOGO_CMYK}}\\[1ex]
 \includegraphics[width=18.5cm]{head_foot/header_bar}}\par
 \vspace{1em}
@@ -136,17 +161,20 @@ $^\dag$
 \vspace{0.3cm} & \vspace{0.3cm} \\
  & \noindent\large{
 Hanne S. Antila,\textit{$^a$} 
-Korbinian M. Bösl,\textit{$^z$}
+Korbinian Bösl,\textit{$^z$}
 Pavel Buslaev,\textit{$^b$}
 Michael Dondrup,\textit{$^z$}
 Rebeca Garcia-Fandino,\textit{$^x$}
 Julianne Hoeflich,\textit{$^c$}
-Batuhan Kav,
+Ferdinand H\"orstel,\textif{$^h$}
+Batuhan Kav\textit{$^n$},
 Patrik Kula,\textit{$^w$}
 Philip Loche,\textit{$^d$}
 Markus S. Miettinen,\textit{$^z$}
+Mahmoud Moqadam,\textit{$^z$}
 O.H. Samuli Ollila,\textit{$^y$}
 Ángel Piñeiro,\textit{$^x$}
+Nathalie Reuter,\textit{$^z$}
 Magnus-Elias Sletten,\textit{$^c$}
 Fabián Suárez-Lestón,\textit{$^x$}
  and 
@@ -154,18 +182,18 @@ Alexey M. Nesterenko\textit{$^z$}}$^{\ast}$ \\
 
 \includegraphics{head_foot/dates} & \noindent\normalsize{
 %50-250 w; currently 212 w
-The FAIRMD Lipids Project (formerly NMRlipids Databank) is a platform that integrates experimental data with molecular simulations of lipid bilayers, providing an integrative approach in structural chemistry of artificial biomembranes [Kiirikki \textit{et al., Nat. Comm.}, 2024, \textbf{15}, 1136]. Publicly available simulations are processed into \textit{computed properties}, which are then stored and compared to the corresponding properties extracted from the experimental datasets.
-Here, we report the next development milestone of the project, which is now published as a ready-to-use package \texttt{fairmd-lipids}. We describe briefly IT solutions providing the project functionality that enables stable and effective work with the repository by utilizing mostly publicly available services.
-From this version, the Databank includes dielectric and water orientational profiles by integration with \href{https://www.maicos-analysis.org/}{MAICoS} analysis module.
-Our architecture can be easily expanded to cover different types of systems. The only requirement is to have a clear procedure for extracting the experimentally measured property from a simulation. We demonstrate here such an expansion of Databank to lipid monolayers.
-An essential outcome of the Databank is the provision of high-quality datasets on lipid bilayers, which can be utilized for training and testing machine-learning models. FAIRMD Lipids handles metadata for all molecules, which brings proper annotation for all datasets. From this version, Databank-provided datasets have an additional cheminformatical dimension, allowing the exploration of structure-functional relationships.
+The FAIRMD Lipids Project (formerly NMRlipids Databank) is a platform that integrates experimental data with molecular simulations of lipid bilayers, providing an integrative, verified approach in structural chemistry of artificial biomembranes [Kiirikki \textit{et al., Nat. Comm.}, 2024, \textbf{15}, 1136]. Publicly available simulation data is pre-processed into \textit{computed properties}, which are then stored and compared to the corresponding properties extracted from the experimental datasets.
+Here, we report the next development milestone of the project, which is now published as a ready-to-use package \texttt{fairmd-lipids}. We outline IT solutions providing the project functionality that enables stable and effective work with the repository by utilising mostly publicly available services.
+From this version, the API provides dielectric and water orientational profile computation by integration with \href{https://www.maicos-analysis.org/}{MAICoS} analysis module.
+Our architecture can be easily expanded to cover different types of systems. The only requirement is a clear procedure for extracting the experimentally measured property from a simulation. We demonstrate here such an expansion of Databank to lipid monolayers.
+An essential outcome of the Databank is the provision of high-quality datasets on lipid bilayers, which can be utilised for training and testing machine-learning models. FAIRMD Lipids provides metadata for all molecules, which enables annotation for all datasets. From this version, Databank-provided datasets have an additional cheminformatical dimension, allowing the exploration of structure-functional relationships.
 } \\
 \end{tabular}
 
- \end{@twocolumnfalse} \vspace{0.6cm}
-
-  ]
+% \end{@twocolumnfalse}
+]
 %%%END OF TITLE, AUTHORS AND ABSTRACT%%%
+%%%
 
 %%%FONT SETUP - please do not change any commands within this section
 \renewcommand*\rmdefault{bch}\normalfont\upshape
@@ -179,7 +207,13 @@ An essential outcome of the Databank is the provision of high-quality datasets o
 \textit{$^{\ast}$~Corresponding author. e-mails: aleksei.nesterenko@uib.no, comcon1@protonmail.com}
 }
 \footnotetext{
-\textit{$^z$~Computational Biology Unit, Department of Informatics, University of Bergen, Thormøhlensgate 55, Bergen, N-5008, Norway. }
+\textit{$^z$~Computational Biology Unit, Department of Informatics, University of Bergen, Thormøhlensgate 55, N-5008, Bergen, Norway. }
+}
+\footnotetext{
+\textit{$^n$~Department of Chemistry, University of Bergen, 5007 Bergen, Norway.}
+}
+\footnotetext{
+\textit{$^h$~Department of Chemistry, Universität Heidelberg, D-69120 Heidelberg, Germany}
 }
 \footnotetext{\dag~Supplementary Information available --- DOI:00.0000/00000000.}
 
@@ -190,33 +224,210 @@ An essential outcome of the Databank is the provision of high-quality datasets o
 
 \section{Introduction}
 
-\hl{An introduction should 'set the scene' of the work. It should clearly explain both the nature of the problem under investigation and its background. It should start off general and then focus in to the specific research question you are investigating.
-The target paper which I have in mind to steal some pieces of ideas is the following:}
-{\href{https://pubs.rsc.org/en/content/articlelanding/2024/dd/d4dd00039k}{OPTIMADE API}}
+%An introduction should 'set the scene' of the work. It should clearly explain both the nature of the problem under investigation and its background. It should start off general and then focus in to the specific research question you are investigating.
+%The target paper which I have in mind to steal some pieces of ideas is the following:
+%{\href{https://pubs.rsc.org/en/content/articlelanding/2024/dd/d4dd00039k}{OPTIMADE API}}
 
 \hl{cite PDB}
 
 \hl{cite MDDB stuff}
 
+NMRlipids Databank is a community-driven, open-for-all database featuring programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes~\cite{Kiirikki2024OverlayAll}. NMRlipids Databank was originally developed in the NMRlipids Open Collaboration project~\cite{??}. Besides its focus on lipid bilayers, NMRlipids Databank has two key features that distinguish it from the other emerging MD simulation databanks: the overlay structure and quality evaluation. Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure. Quality evaluation enables force field development and the selection of the best force fields for a given application.
+
+While NMRlipids Databank is fully functional and has been used to evaluate lipid bilayer simulation qualities~\cite{Kurki2024Solid-StateDehydration,Antila2024EvaluatingExperiments} and machine learning~\cite{Levine2025TheEvaluations}, its full potential has not been released due to suboptimal implementation of user interfaces. On the other hand, while it contains all the relevant metadata, it was not reported in standard formats that are required for interoperability with other databases with related information, such as LIPIDMAPS~\cite{Conroy2024}. Furthermore, while the databank theoretically provided access to large amounts of data potentially useful for further data-driven approaches, only a few datasets were readily provided (area per lipid, membrane thickness, electron densities, X-ray scattering form factors, and NMR order parameters), and these were not in a standard format.
+
+Here, we present a new version of the NMRlipids databank, re-named as the FAIRmd Lipids databank, to highlight the improved findability, accessibility, interoperability, and re-usability (FAIR)~\cite{Wilkinson2016TheStewardship}, the applicability also for systems other than lipids, and the occupancy of other experimental data than NMR. The FAIRmd Lipids Databank contains several improvements compared to the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
+The codebase has been completely refined, providing more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation.
+Rich metadata now accompanies experiment and molecule entries to improve rapid accessibility of crucial data and interoperability with other databases.
+Datasets in a standardised format, ready for machine learning, are provided.
+These improvements pave the way also for extension of the databank to other than lipid bilayer systems, such as disordered proteins and lipid monolayers.
+
 \clearpage
-\section{Databank internal organisation}
+\section{Structure of FAIRMD Lipids Project}
 
-\subsection{Global architecture}
+The project is structured in three layers: \textbf{the layer of external data} that we do not store but rely on, \textbf{the databank layer} that describes how the database is organised and maintained, and \textbf{the application layer} that describes how internal or external projects can communicate with the databank (\Cref{fig:3layers}).
 
-The project is organized into GitHub repositories to separate processing packages: 
+\paragraph*{Definition and notation:}
+
+\begin{description}[itemsep=0pt,parsep=0pt]
+    \item[Databank] is a specific synonym for our database that includes metadata, stored data, and raw data stored externally in a third-party repository.
+    \item[Schema] is the description of the databank structure, which entities it has, which data is stored with them, and how they are connected (on the top level). Each entity, in turn, has its own schema.
+    \item[Core characterisation data] is a set of data that is computed from the raw simulation data and stored; further, it is used for quality evaluation.
+    \item[Processed experimental data] is experimental data after processing to the final accessible format, e.g., order parameter values or form factor curves; further, it is used for comparison with \textit{core characterisation data}.
+    \item[Raw data] is whole trajectories and topologies (for simulations) or raw instrumental data from an instrument (for experiments).
+    \item[Overlay structure] is a structure where raw data is not stored but is continuously accessible through pointers; in contrast to typical metadata catalogues, here the continuous connection to the raw data is essential for the maintenance of the Databank.
+\end{description}
+
+The project is now organised into GitHub repositories to separate processing packages: 
 
 \begin{enumerate}[noitemsep,topsep=2pt]
-    \item Core API and CLI: \texttt{NMRlipids/FAIRMD\_lipids}
-    \item upload-portal: \texttt{NMRlipids/UploadPortal}
-    \item intermediate repository: \texttt{NMRlipids/UserData}
-    \item production repository: \texttt{NMRlipids/BilayerData}
-    \item Web-portal: \texttt{NMRlipids/BilayerUI\_laravel}
+    \item Databank data repository: \href{https://github.com/NMRlipids/BilayerData}{NMRlipids/BilayerData}
+    \item Core API, CLI, and project documentation: 
+    \href{https://github.com/NMRlipids/FAIRMD_lipids}{NMRlipids/FAIRMD\_lipids repository}, \href{https://pypi.org/project/fairmd-lipids/}{fairmd.lipids package}
+%    \item Intermediate data repository: \texttt{NMRlipids/UserData}
+    \item Web-access to the Databank: \href{https://github.com/NMRlipids/BilayerUI_laravel}{NMRlipids/BilayerUI\_laravel repository} \url{https://databank.nmrlipids.fi}
+    \item Web-form for simulation addition: \href{https://github.com/NMRlipids/UploadPortal}{NMRlipids/UploadPortal repository}, \url{https://upload-portal.nmrlipids.fi}
 \end{enumerate}
 
-The main repository, \texttt{NMRlipids/FAIRM\_lipids}, stores the codebase of the databank infrastructure, which includes API, CLI, and development scripts for CI/CD pipelines. The production database with curated experiments and simulations is stored in \texttt{NMRlipids/BilayerData} hosts. The auxiliary repository \texttt{UserData} receives systems from the upload-portal, processes them using a cloud runner, and passes them to the main database \texttt{BilayerData} (\Cref{fig:simuDF}). Data can be accessed by the API via \texttt{fairmd.lipids} package or via a Web Portal (\url{https://databank.nmrlipids.fi}). 
+\begin{figure*}[hbt!]
+    \includegraphics[width=\linewidth]{figures/drawing-trienighet.pdf}
+    \caption{
+    \label{fig:3layers}
+    \textbf{Three layers of the FAIRMD Lipids Databank.} 
+    % one
+    \textbf{(i)} The \textit{external data layer} stores the raw data for MD simulations, additional information for lipid molecules, etc. 
+    % two
+    \textbf{(ii)} The \textit{Databank layer} includes the data that the project is responsible for producing, storing, and maintaining. Here, we assume metadata, processed experimental data, and core characterisation data of MD simulations (including quality data). 
+    % three
+    \textbf{(iii)} The \textit{application layer} unites all the deliverables and use-cases of the databank. It also includes the web portal, as it is a graphical and user-friendly visualisation of the Databank's content.
+    % intermediate
+    The \texttt{fairmd.lipids} package provides both databank-managing and data-access functionality, so it occupies the intermediate position.
+    }
+\end{figure*}
 
-The current structure effectively separates data management from data storage, in contrast to the previous version (archived in \texttt{NMRlipids/MuseumDatabank}), where data and code were mixed inside a single Git repository~\cite{Kiirikki2024OverlayAll}.
-This segregation separates intellectual property rights, authors' contributions, and maintenance.
+
+\subsection{External data layer}
+All raw data listed in FAIRmd Lipids Databank are stored in third-party open repositories. 
+It is especially important for simulation trajectories because the Databank utilizes them to build up core characterization properties.
+Historically, Zenodo~\cite{zenodoLink} repository is used for simulation data, as it was previously in the NMRlipids databank~\cite{Kiirikki2024OverlayAll}. It provides a publicly available location with long-term stability and with persistent identifiers (PIDs) to the data, such as digital object identiﬁers (DOIs).
+
+We recommend using dedicated repositories for experimental data as well, although our code does not currently support automatically converting them into processed data. For NMR data, we recommend uploading raw spectral data to NMRxiv (\url{https://nmrxiv.org}), which is a part of the NFDI4Chem initiative~\cite{Steinbeck2023NFDI4ChemAChemistry}. For SAXS data, there is no current universal solution, so synchrotron source data storage (like described in Ref.~\citenum{DeMaria2024DRACSCience} for ESRF) can be used.
+
+Molecule entity in the Databank points to external chemical databases, including PubChem~\cite{Kim2016PubChemDatabases}, ChEMBL~\cite{Mendez2019ChEMBL:Data}, ChEBI~\cite{Malik2026ChEBI:Future}, and to specific lipid databases like LIPID MAPS~\cite{Conroy2024} and SwissLipids~\cite{Aimo2015}. NMRlipids is automatically cross-mapping and extending the metadata starting from an International Chemical Identifiers-Keys (InChIKeys)~\cite{Goodman2021InChIReliable} using the UniChem API~\cite{Chambers2013UniChem:System}. These data are used for crosslinking between different databases and to automatically retrieve alternative names, images, masses, and other properties representing the molecules from the available resources.
+
+\subsection{Databank layer: stored data}
+
+The Databank stores the data for three entities: 
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \textbf{MD simulations}, run by different engines using various force fields;
+\item \textbf{Experiments}, namely form factor data from Small-Angle X-ray Scattering (SAXS) experiments and order parameter data from $^1$H-$^{13}$C dipolar splitting or from $^2$H quadrupolar splitting NMR experiments;
+\item \textbf{Molecules} included in the experimental and simulation compositions, along with atom namings in different force fields and detailed metadata for each.
+\end{enumerate}
+
+For simulation, the databank stores metadata and core characterisation properties (order parameters, area per lipid, bilayer thickness, x-ray scattering form factors). For experiments, it stores metadata and processed data. For molecules, it stores metadata and mapping-files that help to unify access to atoms having different naming conventions in different simulation files~\cite{Kiirikki2024OverlayAll}.
+
+The databank is organised as an on-disk database stored in a git repository. The entities live in subfolders based on unique ID: for simulation, it is the trajectory hash, for experiment, it is a DOI+number, and for molecule, it's a universal internal molecule name. 
+As the databank possesses the overlay structure, i.e., stores \textit{only processed data}, the current size of one record is less than 10~MB.
+In the original NMRlipids Databank, the on-disk database was included in the same repository as the codes. It is now separated into a different repository called \texttt{BilayerData}. The auxiliary repository \texttt{UserData} is an official intermediate fork of BilayerData. It receives simulations from the Simulation Addition Web-form, processes them using a cloud runner, and passes them to the main database \texttt{BilayerData} (\Cref{fig:simuDF}).
+
+To store the metadata, we use YAML files, which are validated against a defined JSON-Schema through continuous integration actions. All schemas for data are available from the documentation site:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/simulation_metadata.html}{Simulation metadata (\texttt{README.yaml} file)}: contains all necessary information for any analysis from the trajectories listed in the databank, including system composition, details of the force fields, molecule and atom naming, temperature, and link to raw trajectories. These have not been changed since the original NMRlipids databank.
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/experiment_metadata.html}{Experiment metadata (\texttt{README.yaml} file)}: contains all necessary information to automatically link simulations with experiments, including membrane and solution composition, temperature, and pH. In addition, sample preparation details and method measurement details are provided according to the schema developed for both NMR and SAXS experiments. In the previous version of the Databank, the Experiment object had only temperature and composition in the metadata.
+\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/molecule_metadata.html#molmetadata-schema}{Molecule metadata (\texttt{metadata.yaml} file)}: each molecule type in the databank is described by \texttt{MolecularEntity} Bioschema described in \url{https://bioschemas.org}~\cite{gray2017bioschemas}, as well as internal name, charge, chemical identifiers for the neutral parent (all groups neutralized except ones which cannot be neutral like quaternary ammonia)~\cite{Heller2015}, and IDs of the molecule in the other chemical databases and lipid databases: SwissLipids~\cite{Aimo2015} and LIPID MAPS~\cite{Conroy2024}. This is a major advancement to the original NMRlipids databank, where only internal universal molecule names were used. It makes the structure of the whole databank consistent and enables interoperability with other databanks containing information about the same molecules.
+\end{enumerate}
+
+To store the processed experimental data, we use JSON format. For OP data, we store only the OP value for every assigned atom. For scattering experiments, we store the form-factor curve. For MD simulation, we store so-called core characterisation data also in JSON format. These are  currently the following ones:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item Area per molecule
+    \item Electron density profile (for lipid part and water part), computed by MAICoS~\cite{loche:hal-04834788v1}
+    \item Thickness (derivative of density profile)
+    \item OP values for each molecule in the membrane --- computed by internal, updated algorithm.
+    \item Form-factor curve (from density profile), computed by MAICoS
+    \item Equilibration time computed according to Buslaev \textit{et al.}, 2016~\cite{Buslaev2016}
+\end{enumerate}
+
+Additionally, we store quality data for both form factor and OP, which is computed if there is a matching experiment~\cite{Kiirikki2024OverlayAll}. Quality data are gathered into ranking tables that allow us to see which systems are the best in representing experimental data (see, e.g. \href{https://github.com/NMRLipids/BilayerData/blob/main/Ranking/FF_ranking.csv}{Order Parameter Ranking}).
+
+\subsection{Databank layer: the databank management system}
+
+In the original NMRlipids databank, all content of the \textit{databank layer}, including code, metadata for simulations and experiments, and core characterisation properties, was mixed inside a single Git repository~\cite{Kiirikki2024OverlayAll} (originally in \texttt{https://github.com/NMRLipids/Databank/} and now archived in \texttt{NMRlipids/MuseumDatabank}). Here, we reorganise the databank structure to streamline data contributions, usage, further application development, and extensions to other systems. The current structure effectively separates data management from data storage, enabling the separation of intellectual property rights, authors' contributions, and maintenance.
+
+The main repository, \texttt{NMRlipids/FAIRM\_lipids}, stores the source code for the \texttt{fairmd.lipids} package, which is responsible for both databank access and the databank management system (\Cref{fig:3layers}). The package includes API, CLI, and some development scripts for CI/CD pipelines.
+
+Originally, in the old NMRLipids Databank, a CLI was developed to manage the database~\cite{Kiirikki2024OverlayAll}. In the new version, this CLI is still in place despite being significantly redesigned. The CLI provides flexible functionality for maintaining the databank's data: populating simulations, pairing with experiments, computing core characterisation data, and quality values. It may also work as a compact tool to streamline the analysis of your own set of similar simulations. 
+
+The Databank management system of FAIRMD Lipids Databank is implemented as a set of GitHub Actions in the \texttt{BilayerData} repository, whereas the code for these actions (localised in the \texttt{FAIRMD\_lipids} repository) is called via CLI.
+
+An interface is provided for simulation addition via \href{https://upload-portal.nmrlipids.fi}{FAIRMD Upload-Portal}.
+
+\subsection{Application layer}
+
+The NMRlipids publication~\cite{Kiirikki2024OverlayAll} presented the following blocks in the application layer: the NMRlipids Databank graphical user interface (\texttt{databank.nmrlipids.fi}), a repository used to perform the analyses in the publication (\texttt{NMRlipids/DataBankManuscript}), and a repository providing templates and examples for further usage \texttt{NMRlipids/databank-template}. In the current version, the applicability has been significantly developed.
+
+\paragraph*{fairmd.lipids Application Programming Interface (API)}
+
+ allows one to access stored Databank data without knowing the details of the storage schema. Compared to the previous version of the NMRLipids Databank~\cite{Kiirikki2024OverlayAll}, the API becomes much more comprehensive, more flexible, and better tested. Note that the  \texttt{fairmd.lipids} API is not a new implementation of the previous API (the backward compatibility is very weak).
+
+The package operates with \texttt{System} and \texttt{Experiment} objects, which possess various metadata, including composition. Composition connect systems to \texttt{Molecule} objects, which allow translation from local (model-specific) atom names to universal atom names or to positions in the lipid's SMILES string.
+
+\paragraph*{Web-interface.}
+
+The FAIRmd Lipids Databank continues providing interactive access to the content of the databank via \url{https://databank.nmrlipids.fi} UI, but the portal was critically renewed. The web interface was originally built on the basis of the code of the SuPepMem portal~\cite{Suarez-Leston2022} (the project was not made open-source). In the current version, we provide the code under an open source license in a dedicated repository (\texttt{NMRlipids/BilayerUI\_laravel}), and improved it, increasing robustness and supplementing it with additional functionality of the FAIRMD Lipids Databank. The interface has been implemented using the Laravel (\url{https://laravel.com/}) PHP framework. The GitHub database (\texttt{NMRlipids/BilayerData}) serves as the data source. The website allows searching for and viewing simulations and experiments, including visualisation of core characterisation properties (order parameters, form factors, densities, and area-per-lipid). The graphical comparison of experiments with simulations and the results of quality assessments is also available. General and molecule metadata are exposed through the web-interface as semantically enhanced JSON-LD following the \url{bioschema.org} standard~\cite{gray2017bioschemas} for improved findability.
+
+\paragraph*{Use cases and documentation.}
+
+The original project of NMRlipids Databank provided a repository for use-cases (\texttt{NMRLipids/databank-templates}), and we continue this practice so that everyone can find easy-to-run snippets to run in whatever environment. It naturally runs in the Colab environment, now when the code is delivered with a dedicated \texttt{fairmd.lipids} package, it becomes easier to run it in a containerised environment on clusters (like LUMI by CSC --- IT Centre for Science, Finland).
+
+Documentation describing project architecture, API, and CLI is auto-generated and available at \url{https://nmrlipids.github.io} and is versioned via RTD --- Read-the-Docs platform.
+
+\paragraph*{FAIRMD Production Datasets.} 
+
+Analysis of the outcomes of FAIRMD Lipids Databank can be performed completely without using any specific libraries because we distribute \textit{production datasets}. We publish them currently on the FAIRMD Kaggle page (\url{https://kaggle.com/fairmd/}). They are continuously deployed using \texttt{fairmd.lipids} API so that they keep synchronised with the underlying BilayerData database. Order Parameters data is indexed by the position of atoms in the SMILES representation of the lipid, so it can be processed using standard cheminformatic libraries like RDKit~\cite{greg_landrum_2026_19922430}.
+
+The datasets have a hierarchical structure and can hardly be flattened for general purposes, so we used the HDF5 hierarchical format~\cite{The_HDF_Group_Hierarchical_Data_Format} that allows easy importing of dataframes into the code (Python, R, etc) while keeping the dataset file size compact.
+
+
+\section{Implementation details}
+
+\subsection{Implementing overlay structure}
+
+As we already mentioned, FAIRmd Lipids Databank does not store the raw data, so we call its data model ``an overlay structure''; this structure is inherited from the NMRlipids databank~\cite{Kiirikki2024OverlayAll}. 
+
+We store raw data neither for experiments nor for simulations; however, the pointer to the raw MD data is obligatory, as the databank management system continuously uses raw data to maintain the core characterisation data if there are any changes in the processing pipelines.
+
+The project offers easy access to simulations, namely, our API has a dedicated \texttt{UniverseConstructor} class that can be easily utilised to download underlying raw MD data and/or build a \texttt{Universe} object---a basic MDAnalysis~\cite{Gowers2016MDAnalysis:Simulations} entity for analysing simulations in Python. This behaviour was invented previously in the old NMRlipids Databank as a function called \texttt{system2mdanalysis\_universe}, but was crucially refactored for more flexible usage. More robust communication with Zenodo, described in \textit{fairmd.lipids.databankio}, supports both retries in case of a connection ``blink'' and resuming file download on crash.
+
+
+\subsection{Databank-management system}
+
+Databank's data records are stored and managed in the BilayerData GitHub repository. The addition of new items is done by submitting pull requests that add metadata and data files with a specific format to specific folders. Each object has metadata in YAML format that is checked against a JSON schema --- both YAML templates and schema-files are stored in \texttt{schema\_validation/schema} folder of \texttt{fairmd.lipids} package.
+
+The processing is organised via a set of pipelines defined as GitHub actions and deployments that, in turn, call \texttt{fairmd.lipids} Command Line Interface (CLI). There are three types of actions that are triggered automatically upon database update:
+\begin{table}[h!]
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Actions} & \textbf{Command} \\
+\hline
+Check metadata for new Molecule / Simulation / Experiment &
+\texttt{schema\_validation/validate\_yaml.py} \\
+\hline
+Register new simulation &
+\texttt{fmdl\_add\_simulation}
+\\
+\hline
+Download and compute stored properties for the new simulation &
+\texttt{fmdl\_compute\_databank}
+\\
+\hline
+Recompute Simulation--Experiment pairing &
+\texttt{fmdl\_match\_experiments} \\
+\hline
+Recompute quality values &
+\texttt{fmdl\_evaluate\_quality} \\
+\hline
+\end{tabular}
+\end{table}
+
+The CLI inherits behaviour from the legacy NMRlipids Databank project (except for the scripts for schema validation). However, in the old version, these scripts were supposed to be run manually by a contributor before committing to the repository.
+\vspace{2mm}
+
+As we said, the responsibility for managing the databank is encoded in \texttt{fairmd.lipids} package, so it is apparently aware of the database schema. The Databank database must be organised in a specific folder structure and contain metadata of a special type. The easiest way to familiarise yourself with this structure is to look at the \textit{ToyData}, a minimal example included in a Python package to illustrate the expected data structure. It contains very small trajectories and just a few molecules. This toy data is actively used in project unit testing (see \href{https://databank.readthedocs.io/stable/miscsrc/unittesting.html}{the testing documentation}). 
+
+\subsection{Continuous deployment}
+
+The main API package of the project is registered in the Python package index with the name \href{https://pypi.org/project/fairmd-lipids/}{fairmd-lipids} where releases are deployed with the publication of every new tag.
+It continuously deploys the versionized documentation to \url{https://databank.readthedocs.io}.
+The web portal \url{https://lipids.fairmd.org} is continuously deployed from both the package repository \texttt{NMRlipids/BilayerUI\_laravel}
+and database repository, \texttt{NMRlipids/BilayerData}.
+Kaggle datasets (\url{https://kaggle.com/fairmd}) are continuously updated on each release of the \texttt{BilayerData} repository.
+
+\subsection{Data collection and curation policies}
+
+The FAIRMD Lipids Databank relies on robust data-wrangling processes to ensure that the source data align with the project
+standards. It is a requirement if we want the accumulated data from our project to become a good source for further reuse
+in industrial, educational, or scientific domains. The data-mining process is tailored separately for simulation and
+experimental data, reflecting the distinct nature and availability of these data sources.
 
 \begin{figure}[hbt]
     \centering
@@ -228,51 +439,11 @@ This segregation separates intellectual property rights, authors' contributions,
     \label{fig:simuDF}
 \end{figure}
 
-Project is continuously deployed: it is registered in the Python package index with the name \href{https://pypi.org/project/fairmd-lipids/}{fairmd-lipids}, it continuously deploys the documentation to \url{https://nmrlipids.github.io/FAIRMD\_lipids}. GitHub database \texttt{BilayerData} is synchronized nightly with the SQL database of the Web Portal, which is in turn deployed from the repository \texttt{NMRlipids/BilayerUI\_laravel}.
-
-As the code repository manages the databank infrastructure and logic, it apparently requires the data repository to have a very specific structure. For the first introduction, we included a minimal example (``a toy bank'') into a Python package to illustrate the expected data structure. This toy data is being actively used in project unit testing (see \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/miscsrc/unittesting.html}{testing documentation}).
-
-\clearpage
-\subsection{Data organization: an on-filesystem database} 
-
-The databank contains the following types of data:
-\begin{enumerate}[noitemsep,topsep=2pt]
-\item \textbf{Experiments}, namely form factor data from Small-Angle X-ray Scattering (SAXS) experiments and order parameter data from $^1$H-$^{13}$C dipolar splitting or from $^2$H quadrupolar splitting NMR experiments;
-\item \textbf{MD simulations}, run by different engines using various force fields;
-\item \textbf{Molecules} included in the experimental and simulation compositions, along with atom namings in different force fields and detailed metadata for each.
-\end{enumerate}
-
-For storing the metadata, we use YAML format. All schemas for data are available from the documentation site:
-\begin{enumerate}[noitemsep,topsep=2pt]
-\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/molecule_metadata.html#molmetadata-schema}{Molecule metadata}: contains Bioschema based on \texttt{MolecularEntity} described in \url{https://bioschemas.org}~\cite{gray2017bioschemas}, as well as internal codename, charge, chemical identifiers for the neutral parent (all groups neutralized except ones which cannot be neutral like quaternary ammonia)~\cite{Heller2015}, and IDs of the molecule in the other chemical databases and lipid databases: SwissLipids~\cite{Aimo2015} and LIPID MAPS~\cite{Conroy2024}.
-\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/experiment_metadata.html}{Experiment metadata} (both NMR and SAXS experiments are described): contains composition about the sample, namely, membrane and solution composition, temperature and pH, as well as sample preparation details and method measurement details.
-\item \href{https://nmrlipids.github.io/FAIRMD_lipids/stable/schemas/simulation_metadata.html}{Simulation metadata}: contains system composition, details of the force fields, atom naming, temperature and link to raw trajectories. 
-\end{enumerate}
-
-For storing values, we use JSON format. For OP data, we store only the OP value for every assigned atom. For scattering experiments, we store the form-factor curve. For MD simulation, we store so-called `precomputed properties', which are currently the following ones:
-\begin{enumerate}[noitemsep,topsep=2pt]
-    \item Area per molecule
-    \item Electron density profile (for lipid part and water part), computed by MAICoS~\cite{loche:hal-04834788v1}
-    \item Thickness (derivative of density profile)
-    \item OP values for each molecule in membrane --- computed by internal, updated algorithm.
-    \item Form-factor curve (from density profile), computed by MAICoS
-    \item Equilibration time computed according to Buslaev \textit{et al.}, 2016~\cite{Buslaev2016}
-\end{enumerate}
-
-Additionally, we store quality data for both form factor and OP, which is computed if there is a matching experiment~\cite{Kiirikki2024OverlayAll}. Quality data are gathered into ranking tables (\hl{documentation piece (missing)}).
-
-FAIRMD Lipids is an \textit{overlay databank}, which means that raw data pieces are stored in third-party repositories. Currently, we support Zenodo~\cite{zenodoLink} \hl{and repositories working with the Dataverse API}~\cite{Crosas2011TheData}. The Databank itself stores \textit{only processed data} so that the current size of one record is less than 10~MB.
-
-\clearpage
-\subsection{Data-wrangling part}
-
-The FAIRMD Lipids Databank relies on robust data-wrangling processes to ensure that both experimental and simulation data are accessible, reliable, and interoperable. 
-In the end, the accumulated data can be converted into standardized, high-quality datasets that can be easily used for industrial, educational, or scientific purposes. The data-mining process is tailored separately for simulation and experimental data, reflecting the distinct nature and availability of these data sources.
-
 \begin{figure}[h]
 \centering
   \includegraphics[width=14cm]{figures/dfd}
   \caption{
+  \hl{Design needs to be adopted to Fig1-2}
   \textbf{Data flow diagram of NMRlipids Databank.} All data pieces are divided into simulation-related (\textit{left}) and experiment-related (\textit{right}) blocks.
   By green-filled boxes located outside the central area, we denote data provided by contributors manually and stored in the database. Pink-filled boxes located inside the polygon represent data pieces accumulated and stored inside the databank. Dashed arrows indicate that formatted experimental data are prepared by hand. Cycling nodes (\textit{a--c}) indicate automated procedures: (\textit{a}) simulation addition, (\textit{b}) compute properties, (\textit{c}) pairing and quality evaluation.
   }
@@ -280,39 +451,218 @@ In the end, the accumulated data can be converted into standardized, high-qualit
 \end{figure}
 
 \vspace{1mm}
-\textbf{For MD simulations}, the primary sources are raw MD trajectory files, which can be deposited either on Zenodo \hl{or within repositories compatible with the Dataverse ecosystem}. To initiate the mining process, the contributor is required to fill out a submission form that provides essential metadata and specifies all molecules present in the simulation. Once this information is complete and all molecules are recognized by the Databank, the subsequent mining and processing steps are fully automated via \href{https://nmrlipids.github.io/FAIRMD_lipids/latest/dbprograms.html#module-fairmd.lipids.bin.add_simulation}{fmdl\_add\_simulation} CLI. If a simulation contains molecules that are not yet defined in the Databank, additional manual work is required to define these new molecular entities before automation can proceed (see \href{https://nmrlipids.github.io/FAIRMD_lipids/latest/contrib/addingMolecule.html}{Adding a new molecule}). The Databank is designed to be inclusive: any simulation of lamellar systems is eligible for inclusion. The system is flexible enough to accommodate not only lipid-composed systems but also bilayers containing other membrane-associated molecules, such as surfactants---there are, for example, systems containing $\beta$-octyl-glycoside, dihexadecyldimethylammonium, and C20 n-alcane.
 
-The data-mining process \textbf{for experimental data} is currently more limited and assume both metadata and dataset to be explicitly added by a contributor. Unlike simulations, raw experimental data cannot be processed directly by the Databank. Instead, the experimentalist is responsible for pre-processing the data and converting it into a compatible format. Despite its importance for reproducibility, both raw and processed data are very rarely accessible for X-ray scattering data and NMR-derived data. We encourage the authors to provide raw data and the processing protocol but currently do not require it.
+\textbf{For MD simulations}, the primary sources are raw MD trajectory files, which can be deposited on Zenodo.
+To initiate the mining process, the contributor must fill out a submission form that provides essential metadata and
+lists all molecules present in the simulation. Once this information is complete and all molecules are recognized by
+the Databank, the subsequent mining and processing steps are fully automated via CLI and GitHub actions. 
+The upload portal, \texttt{NMRlipids/UploadPortal}, provides a graphical online interface that enables the addition of
+metadata into the databank. This substantially streamlines the original NMRlipids databank data addition,
+where this information was directly committed into the Git repository.
+
+
+If a simulation contains molecules that are not yet defined in the Databank, additional manual work is required to define these new molecular entities before automation can proceed (see \href{https://databank.readthedocs.io/FAIRMD_lipids/contrib/addingMolecule.html}{Adding a new molecule}). The Databank is designed to be inclusive: any simulation of lamellar systems is eligible for inclusion. The system is flexible enough to accommodate not only lipid-composed systems but also bilayers containing other membrane-associated molecules, such as surfactants---there are, for example, systems containing $\beta$-octyl-glycoside, dihexadecyldimethylammonium, and C20 $n$-alcane.
+
+
+
+The data-mining process \textbf{for experimental data} is currently more limited and assumes that both the metadata and the dataset are explicitly added by a contributor. Unlike simulations, raw experimental data cannot be processed directly by the Databank. Instead, the experimentalist is responsible for pre-processing the data and converting it into a compatible format. Despite its importance for reproducibility, raw data are rarely accessible for X-ray scattering data and NMR-derived data. We encourage the authors to provide raw data and the processing protocol, but currently do not require it.
 
 \vspace{1mm}
-\textbf{Data curation} in the NMRlipids Databank is a semi-automated process: after the data-mining step, which include consistency check-ups under the shell, each new data submission is reviewed and approved by a designated member of the NMRlipids organization, who is responsible for verifying that metadata entries are correct and complete before the data is merged into the main branch (\hl{see Code-of-Conduct in \texttt{BilayerData} repository bd\#159}).
+\textbf{Data curation} in the NMRlipids Databank is a semi-automated process: after the data-mining step,
+which includes consistency check-ups under the shell, each new data submission is reviewed and approved by a designated
+member of the NMRlipids organization, who is responsible for verifying that metadata entries are correct and complete
+before the data is merged into the main branch (see Contribution rules in \texttt{BilayerData} repository).
+
+
 
 \vspace{1mm}
-Metadata is automatically validated against JSON schema when new object is pull-requested --- it's applicable to both molecules, simulations, \hl{and experiments fmd\#386}.
+Metadata is automatically validated against JSON schema when a new object is pull-requested --- it's applicable to molecules, simulations, and experiments.
 Quality control (QC) is integrated throughout the curation protocol. Automated validation steps include checks to ensure that the molecular mass matches the value computed from the provided InChI key, and that the mapping files are consistent and correctly formatted.
-For simulation data, additional protocol-specific validation is performed. For example, the equilibration time estimator tool (\hl{cite-PCA}) gives characteristic time which must be significantly smaller than simulation time.
+For simulation data, additional protocol-specific validation is performed. For example, the equilibration time estimator tool~\cite{Buslaev2016} gives a characteristic time which must be significantly smaller than the simulation time.
 Where experimental data is available for comparison, the simulation results are also subjected to QC against experimental benchmarks.
 However, for simulations lacking experimental counterparts, comprehensive QC procedures are still under development.
 
+
 In summary, the data-curation workflow combines automated validation, human oversight, and protocol-specific QC tools to maintain the high quality of the collected data.
 
-\subsection{The interface}
+\subsection{Novelties in the computing engine}
 
-The project provides a programmatic access to filling and recomputing databank via \texttt{fairmd.lipids} python package and visuall access to the content of the databank via \url{https://databank.nmrlipids.fi} UI. 
+\paragraph*{Spatial profiles and form factors.}
+Starting from version 1.3, we use MAICoS (Molecular Analysis for Interfacial and Confined Systems)~\cite{loche:hal-04834788v1}, an open-source Python library for analysing molecular simulations, to compute spatial profiles across our database. MAICoS enables the extraction of density profiles (mass, charge, and electron density), orientation and dielectric profiles, and structure factors from trajectories generated by various simulation packages. Its modular design and support for multiple coordinate systems make it ideal for systematic processing of diverse lipid bilayer systems. The electron density profiles are particularly valuable as they directly contribute to form factor calculations, while water orientation and dielectric profiles provide additional structural characterisation for all systems in the Databank.
 
-\paragraph*{API and CLI of \texttt{fairmd.lipids} package.}
-Additional interface is provided for uploading and recomputing simulations via \href{https://upload-portal.nmrlipids.fi}{FAIRMD Upload-Portal}.
+\paragraph*{Order Parameter calculations.} The calculation of OP values is moved to a more efficient vectorised algorithm since version 1.2. The engine provides an interface that can be easily reused for any opened MDAnalysis Universe object. Although this engine is slower than the latest made-in-Rust \textit{gorder}~\cite{Bartos2025Gorder:Simulations}, it fully works through the MDAnalysis interface, so it works with all simulations that are supported by it and not only those of GROMACS type.
 
+\subsection{Update form factor quality estimation}
+
+The form-factor quality value in the legacy NMRLipids databank was estimated as a distance between the first cusp after 0.1~\AA$^{-1}$. As OP quality has the meaning of probability and the positive direction (the bigger the better), FF quality had a completely different scale and the opposite direction (the bigger the worse). To be able to construct a combined quality, we decided to redefine the quality definition.
+
+Starting from version 1.5.1, FAIRMD Lipids uses the following equation for the form factor quality:
+\begin{equation}
+    Q_{FF} = Q_\mathrm{distance} \cdot Q_\mathrm{certainty} \cdot Q_\mathrm{confidence}
+    \label{eq:ffq}
+\end{equation}
+where $Q_\mathrm{distance}$ measures how far the first cusp is, $Q_\mathrm{certainty}$ measures how precise the measurements of the position of the cusp are, and $Q_\mathrm{confidence}$ measures the statistical confidence. All three values have a $[0,1]$ scale, so they can be multiplied to get the final $[0,1]$-scaled quality value. The measures are computed by simple equations:
+\begin{equation}
+\begin{aligned}
+    &Q_\mathrm{distance} = \exp{\left(-\frac{(x_e - x_s)^2}{\Delta_\mathrm{ff}^2}\right)} \\
+    &Q_\mathrm{certainty} = \exp{\left(-\frac{\sigma^2_e+\sigma^2_s}{4 \Delta_\mathrm{err}^2}\right)} \\ 
+    &Q_\mathrm{confidence}  = \exp{\left( -\frac{1}{Z_\mathrm{ref}^2} \frac{(x_e - x_s)^2}{\sigma^2_e+\sigma^2_s} \right)}
+\end{aligned}
+\end{equation}
+where $x_e \pm \sigma_e$ is the value-error pair for experimental position of the first cusp, $x_s \pm \sigma_s$ is the same for the position in the simulations; $\Delta_\mathrm{ff}$ = 0.02~$\AA^{-1}$ stands for the shift at X-axis that we consider to be a significant shift for a form factor cusp; $\Delta_\mathrm{err}$ = 0.01~$\AA^{-1}$ sets up an error that we consider large; $Z_\mathrm{ref}$ $\approx$ 1.8 sets up a reference for \textit{z}-score.
+
+The error of the cusp position ($x_{e,s}$) is determined from the covariance of the parabolic fit of the FF curve in the 0.03 $\AA$-vicinity of the cusp.
+Parameters of the fit and covariance matrix are determined by \texttt{scipy.optimize.curve\_fit} method that uses the Levenberg-Marquardt method. It takes into account both probable inaccuracy in peak detection because of fussy datapoints and the error at the Y-axis provided together with experimental or simulated FF-curve.
+
+\clearpage
 \section{Outcomes}
-\hl{The results should show up as dataset formations. }
+\hl{The results should show up as dataset formations.}
+
+\subsection{Improved lipid diversity}
+
+The databank is continuously growing. At the moment of July 2026 (release v1.5.3), it has 885 MD trajectories
+and 104 experimental records. The total number of different lipid molecules was 63 (+2 differently protonated forms). 
+The project currently has 46 glycerophospholipids (+2 charge forms), 6 sphingolipids, and three sterols.
+The remaining 8 in-membrane molecules contain two diacylglycerols, three synthetic surfactants, and three linear alkanes.
+Among all the lipids, there are 14 different fatty acids.
+
+Around 20 new membrane molecules have been added since the previously published version \href{https://github.com/NMRLipids/MuseumDatabank/releases/tag/v.1.0.1}{NMRlipids Databank v1.0.1} was released~\cite{Kiirikki2024OverlayAll}.
+Among other contributions, we especially want to mention improved coverage of lipids containing polyunsaturated fatty acids (PUFA).
+In total, the Databank has 18 lipids containing 4 PUFAs: linoleic (18:2), isolinoleic (6,9-octadienoic), arachidonic (20:4), docosohexaenoic (22:6), and osbond (22:5) acids.
+Linoleic, arachidonic, and osbond are $\omega$-6--acids, whereas docosohexaenoic acid (DHA) is of $\omega$-3--class.
+Within this lipid class, the databank has 58 simulations with PUFA-lipids and 12 experiments---10 ssNMR and
+2 SAXS---with (18:0/22:5)PC, (18:0/22:6)PC or SDPC, (16:0/22:6)PC or PDPC, (16:0,20:4)PC, and (18:2)$\times$4-CL or TLCL (CL=cardiolipin).
+
+All the simulations with PUFA-lipids were performed in CHARMM36 force field~\cite{Klauda20100}.
+For $\omega$-6 fatty acids, we possess only NMR experimental data, and it is in relatively good agreement with the simulations (\cref{fig:s:w6fas}A). 
+For the discrepancies in the first double bond in arachidonic acid shown in the figure, we cannot exclude an NMR assignment failure. When there are many \textit{sp2} carbons in one chain, it could be hard to attribute them precisely on the $^13$C spectrum without 2D NMR methods~\cite{Ollila2007PolyunsaturationProfiles}. Nevertheless, despite overall agreement, we can mention that order parameter values have a bit higher absolute values than the experimental ones for all three compared fatty acids.
+
+DHA-containing lipids---SDPC and PDPC---have both NMR and SAXS data for comparison (\cref{fig:s:w3fas}).
+Both comparisons indicate that existing MD simulations overestimate the level of order in lipid tails.
+It, in turn, causes higher thickness (and lower position of the first peak at the form-factor curve~\cref{fig:s:w3fas}AB) and higher absolute values of order parameters~\cref{fig:s:w3fas}.
+
+Overestimation of the lipid order is a known issue of CHARMM36 force field~\cite{Kurki2024Solid-StateDehydration} and the trend is repeated in PUFA-containing lipids as well.
+
+\hl{Cardiolipins were added}
 
 \subsection{Delivering high-quality datasets}
 
-\subsection{Force field ranker}
+We now provide several FAIRMD Production datasets, which are made entirely project-agnostic and self-contained. To process them, one don't need to care about atom naming conventions and any other external dependencies. To achieve this, we supplement every dataset with the composition, referencing SMILES representation and atom references only by SMILES index.
+
+Currently, these four datasets are continuously deployed, i.e., they are automatically updated on every release of the database (\texttt{NMRlipids/BilayerData} repository):
+
+\begin{enumerate}
+    \item Simulation carbon-pinned C-H order parameters (OPSIM). 
+    Molecule-averaged C-H orientational order parameter values and their standard deviation for each CH bond of the molecule are stored for all simulations.
+    \item Simulation vs experiment carbon-pinned C-H order parameters (OPQ). 
+    This is an extension of the OPSIM dataset for simulations paired with at least one experiment in the Databank. For each CH bond, its experimental value is averaged, and the difference sim-exp is provided.
+    \item Electron density vs form factor over simulations (EDFFSIM). 
+    Electron density profiles (lipid/water/ions separated) and corresponding X-ray form factors are stored for all simulations. The value of membrane thickness is provided alongside. 
+    \item Simulation vs experimental form factor (FFQ). 
+    This is an extension of EDFFSIM dataset where, for simulations paired with experimental X-ray form factors, both simulated and experimental profiles are provided. Additionally, the dataset reports the positions of their first significant minima, the corresponding shift, and its uncertainty.
+\end{enumerate}
+
+The OPQ and FFQ datasets reflect simulation quality, but in a different way than the quality is formulated in the Databank.
+Databank OP quality metrics, defined for a CH bond, is the statistical probability that a simulation value is an occasional deviation from the same underlying population as the experimental value, taking into account the available experimental and simulation uncertainties~\cite{Kiirikki2024OverlayAll}. 
+It does not distinguish, for example, whether the simulation overestimates or underestimates the value.
+In addition, it can yield very high scores for simulations with poor agreement when experimental or simulation uncertainty is high.
+Thus, for the production datasets, we consider it more useful to preserve the value shift together with its uncertainty, making the data suitable for statistical learning of simulation bias depending on the position within the molecule and its composition.
+
+OP datasets describe the molecular configuration, whereas FF datasets provide structural information at the
+supramolecular assembly level through the real-space electron density (ED) distribution and its reciprocal-
+space counterpart (FF). We believe it is important to provide both representations: ED facilitates direct 
+structural interpretation of bilayer properties, whereas FF enables direct comparison with experimental X-ray 
+scattering data and thus validation of simulations~\cite{Sachs2003InterpretationBilayers}.
+
+\vspace{5mm}
+% NON-CD datasets
+
+Next four datasets are calculated from the snapshot of the Databank by a semi-automated procedure. Their generation is a one-off effort:
+
+\begin{enumerate}
+    \item Partial densities (PDSIM) \hl{DETAILS TO INSERT}
+%-- Patrik Kula is running: 600 trajs done on 13.11.2026. -markus.
+    \item C-H correlation functions and effective correlation times (TEFFSIM) \hl{DETAILS TO INSERT}
+    \item Charge densities and water orientation dataset (ELECSIM). Charge density (Lipid/Water/Ions separated) profiles and the profiles of $\cos \theta$ and $\tfrac{1}{2}\left< 3\cos^2 \theta - 1\right>$ ($\theta$ --- water dipole angle to bilayer normal) are stored for all simulations of the BilayerData v1.3.3 (release May 2026).
+    \item Dielectric profile dataset (DIELSIM). Profiles of $\varepsilon_{\perp}$ and $\varepsilon_{\parallel}$ (lipid and water contribution separated) are stored for all \textit{ion-free} simulations of the BilayerData v1.3.3 (release May 2026).
+\end{enumerate}
+
+Both ELECSIM and DIELSIM are computed by MAICoS~\cite{loche:hal-04834788v1} using the internal \texttt{fairmd.lipids} API, but they are not stored in the main database as core characterisation properties. The overview of these datasets is given in \Cref{fig:ds:maicos}A. Note that this data is particularly sensitive to solution composition, namely to both ionic strength and ion adsorption on the membrane--water interface (\Cref{fig:ds:maicos}B,C). Thus, we store the anchor together with profiles, as the membrane center is not a good anchor for the surfaces.
+
+TEFFSIM dataset was created utilizing the databank API in a custom script provided in ~\cite{XXX} as correlation functions are costly to calculate and not stored in the main database. Due to the cost, some large trajectories were excluded from the calculation. The correlation function and the effective correlation time quantification follow the stragegy outlined in ~\cite{AntilaBenchmarking}. The dataset is accompanied by a notebook outlining the calculation of R1 relaxation rates at the desired frequency from the dataset for further processing. The range of effective correlation times included in the dataset is visualized in SI figures ~\ref{fig:teffdataset}.
+
+
+The datasets allow statistical inference from explanatory variables to response variables. \Cref{tab:dsdesign} demonstrates possible statistical designs.
+
+\begin{table}[hbt]
+    \centering
+    \begin{tabular}{|c|p{0.4\textwidth}|p{0.4\textwidth}|}
+       \hline
+       \textbf{Dataset code}  & \textbf{Explanatory variables} & \textbf{Response} \\
+       \hline
+        OPSIM\footnotemark & chemical environment, molecule, common\textbf{**} & Mean OP value, Deviation of OP value \\
+        \hline
+        OPQ\textbf{*} & chemical environment, molecule, common\textbf{**} & Difference between experimental and simulation OP values, uncertainty of the difference \\
+        \hline
+        EDFFSIM\textbf{*} & common\textbf{**} & lipid electron density, solution electron density, form factor, thickness\\
+        \hline
+        FFQ\textbf{*} & common\textbf{**} & simulation form factor, experimental form factor  \\
+        \hline
+        PDSIM & common\textbf{**} & \hl{partial electron densities}, form factor \\
+        \hline
+        TEFFSIM & chemical environment, molecule, common\textbf{**} & orientational correlation function, its uncertainty, order parameter, effective correlation time\\
+        \hline
+        ELECSIM & common\textbf{**} & anchor profile, water orientation profile, electric charge density profile \\
+        \hline
+        DIELSIM & common\textbf{**} & anchor profile, $\varepsilon_{\perp}$ profile, $\varepsilon_{\parallel}$ profile \\
+        \hline
+    \end{tabular}
+    \caption{Explanatory and response variables for all datasets published by FAIRMD lipids organisation. \\
+    \textbf{*} these datasets are continuously deployed from every BilayerData release. \\
+    \textbf{**} common explanatory variables are: membrane composition, external conditions, simulation parameters
+    }
+        \footnotetext{marks continuously deployed datasets.}
+    \label{tab:dsdesign}
+\end{table}
+
+\begin{figure*}
+    \begin{centering}\includegraphics[width=0.8\linewidth]{figures/figure-maicos-ds.pdf}
+    \caption{
+    \label{fig:ds:maicos}
+    \textbf{MAICoS profiles from the datasets ELECSIM and DIELSIM.}  \textbf{A.} Mass densities (for anchoring), charge density $\rho$, water dipole orientation ($\cos \theta$) and normal component of dielectric permittivity ($\varepsilon_{\parallel}$).
+    \textbf{B.} Water orientation profiles clusterized in UMAP space. \textbf{C.} Averaged profiles and their annotation for each of the clusters from panel \textbf{B}.
+    }
+    \end{centering}
+\end{figure*}
 
 \subsection{Monolayer expansion}
 
-The universal architecture 
+The same database structure developed for lipid bilayer systems could be extended to other geometries, such as lipid monolayers formed at the water–air interface. An initial implementation for these systems, developed using an earlier version of the database structure, can be found at [URL-MLs]. However, there are some key differences that affect the potential use of the database, both in terms of the data and its tools.
+
+Monolayer systems are formed when lipids are adsorbed at the water–air interface and orient themselves according to their amphiphilic nature: whilst the polar heads remain in contact with the water molecules, the tails are exposed to the air, as this is a less hydrophilic medium. The structure of the lipids in the resulting monolayer is determined by their surface density: a compact packing of the lipids is usually associated with a more ordered structure.
+
+Lipid bilayers experience zero or very close to zero values of mechanical stretching tension~\cite{Olbrich2000WaterBilayers}; all structural chemistry experiments collected in the project have untensed bilayers~\footnote{SAXS experiments at liposomes under an osmotic stress can be imagined, but we do not have this kind of data}. Monolayers, by contrast, are \textit{always} under stretching tension because they live on a phase interface that has surface tension by definition. The difference in surface tension between the pure solution surface and that containing the monolayer is called \textit{surface pressure}; it is determined to a large extent by both the composition of the monolayer and the conditions of the surrounding media, but most of all by the state of surface density: a more compact packing results in higher surface pressure.
+A Langmuir trough is a device designed for the study of monolayers deposited at an interface under controlled conditions of surface pressure and/or surface lipid density. It consists of a reservoir delimited by a movable barrier that allows the area of the monolayer to be adjusted; thus, for a given amount of lipid deposited, the movement of the barrier will allow the interface to expand or contract, directly affecting the surface density. The relationship between area and surface tension is characteristic of the composition of the monolayer, temperature~\cite{Vollhardt2006ProgressCompressibility}, and solution composition;~\cite{Levental2008ElectrostaticPolyphosphoinositides} it is usually recorded in the form of surface pressure–area per lipid (ApL) isotherms.
+
+Thus, monolayer experiments with lipid monolayers can be performed under different stress conditions, and there is no standard surface pressure to refer to.
+Consequently, a direct comparison between experiments on lipid monolayers and simulations assumes that the same pressure (or area-per-molecule) condition must also be regarded.
+However, this is far from trivial. If we try to match surface tensions, we should account for the fact that MD reproduces it quite poorly, especially in some force fields.~\cite{Tempra2022AccurateTension}. If we proceed with matching area per molecule, we have to remember that Langmuir experiments show poor reproducibility and the experimental estimation of the area tends to be inaccurate~\cite{Suarez-Leston2025ConsistentSimulation, Hughes2025TheArea}.
+
+\textcolor{blue}{
+The isotherms could subsequently be corrected to provide a better, more realistic description of the monolayer’s behaviour, provided that the surface pressure has been measured correctly and a point on the ‘true’ isotherm can be determined accurately. For further details on the method, we refer to the original publication [REF], which stems from the work on extending the database to monolayer systems aforementioned; in summary, it is based on encoding the structural details of the monolayer in the XRR/NR spectra. When one of these experiments is carried out at a known surface pressure---which will be used as a reference---it can be compared with the theoretical spectra derived from simulations across a range of different ApL values. Given that ApL in MD simulations is an exact quantity, it can be assumed that the value for which the simulation shows the greatest agreement with the experiment constitutes an estimate of the ApL at which the experiment was carried out. The isotherms can then be scaled individually so that the reference pressure corresponds to the new estimate of ApL. The magnitude of the correction depends on the range of areas explored; whilst the results may be qualitatively similar, a more detailed exploration will yield a different numerical result.}
+
+\textcolor{blue}{
+This also implies that comparing simulations with XRR experiments as a method of assessing the quality of the force field must be carried out with caution. For a batch of simulations performed at a range of constant ApL values, a quality evaluation against an experimental profile can be made for each individual simulation---the same principle that applies when determining the correction factor for the isotherms. The overall quality of the batch can be determined using different metrics, for example, the average quality of all simulations or the quality of the most accurate simulation. As the quality metric is associated with the series, a set of simulations for the same system but carried out over a different range of ApL values will, in principle, yield a different quality value.}
+
+\textcolor{blue}{
+Removing batch dependence from quality estimation is no trivial task, as there is no objective choice of ApL values at which the simulations should be carried out. One alternative would be to simulate a single monolayer system at a fixed surface pressure value, matching that of the XRR experiment. However, the effective implementation of this type of thermodynamic ensemble in MD is far from accurate, being very difficult in practice to control the system’s tension. Therefore, if one wished to compare how various different force fields describe the structure of lipids in the monolayer, the best and simplest option would be to simulate the system within the same range of ApL values. Comparing two sets of results via interpolation could prove inaccurate, as previous studies show that significant variations in XRR profiles can be found within very narrow regions of ApL space.}
+
+\textcolor{blue}{
+Surface pressure isotherms by area per lipid could serve as alternative experimental sources for assessing the FF quality. Following correction of the ApL values, the degree of agreement between the simulated and experimental isotherms could be assessed using distance-based metrics, such as $\chi^2$ or RMSD, to quantify the agreement between the two curves. Another possible approach could be to compare characteristic regions within the isotherms: the collapse pressure of the monolayer, the extent and location of phase coexistence plateaus, or the slope of the single-phase regions, for example.}
+
+%% Bilayer--monolayer equivalence can also be mentioned. We are performing some simulations to test whether order parameters for bilayer and monolayers match when ApL_ML = ApL_BL.
+
+%% The constant surface tension simulation sentence needs discussion
 
 \section{Future perspectives}
 
@@ -323,42 +673,42 @@ The universal architecture
  \label{fgr:example2col}
 \end{figure*}
 
-\begin{table}[h]
-\small
-  \caption{\ An example of a caption to accompany a table}
-  \label{tbl:example1}
-  \begin{tabular*}{0.48\textwidth}{@{\extracolsep{\fill}}lll}
-    \hline
-    Header one (units) & Header two & Header three \\
-    \hline
-    1 & 2 & 3 \\
-    4 & 5 & 6 \\
-    7 & 8 & 9 \\
-    10 & 11 & 12 \\
-    \hline
-  \end{tabular*}
-\end{table}
+% \begin{table}[h]
+% \small
+%   \caption{\ An example of a caption to accompany a table}
+%   \label{tbl:example1}
+%   \begin{tabular*}{0.48\textwidth}{@{\extracolsep{\fill}}lll}
+%     \hline
+%     Header one (units) & Header two & Header three \\
+%     \hline
+%     1 & 2 & 3 \\
+%     4 & 5 & 6 \\
+%     7 & 8 & 9 \\
+%     10 & 11 & 12 \\
+%     \hline
+%   \end{tabular*}
+% \end{table}
 
 Adding notes to tables can be complicated.  Perhaps the easiest method is to generate these manually.\footnote[4]{Footnotes should appear here. These might include comments relevant to but not central to the matter under discussion, limited experimental and spectral data, and crystallographic data.}
 
-\begin{table*}
-\small
-  \caption{\ An example of a caption to accompany a table \textendash\ table captions do not end in a full point}
-  \label{tbl:example2}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll}
-    \hline
-    Header one & Header two & Header three & Header four & Header five & Header six  & Header seven\\
-    \hline
-    1 & 2 & 3 & 4 & 5 & 6  & 7\\
-    8 & 9 & 10 & 11 & 12 & 13 & 14 \\
-    15 & 16 & 17 & 18 & 19 & 20 & 21\\
-    \hline
-  \end{tabular*}
-\end{table*}
-
+% \begin{table*}
+% \small
+%   \caption{\ An example of a caption to accompany a table \textendash\ table captions do not end in a full point}
+%   \label{tbl:example2}
+%   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllll}
+%     \hline
+%     Header one & Header two & Header three & Header four & Header five & Header six  & Header seven\\
+%     \hline
+%     1 & 2 & 3 & 4 & 5 & 6  & 7\\
+%     8 & 9 & 10 & 11 & 12 & 13 & 14 \\
+%     15 & 16 & 17 & 18 & 19 & 20 & 21\\
+%     \hline
+%   \end{tabular*}
+% \end{table*}
 
 \section*{Conclusions}
 
+When a simulation needs to be added or its core characterisation properties require recomputation, we use an internal API to download raw data, recompute the stored data, and delete raw data. Regarding this behavior, we totally follow the ideology of the original NMRlipids Databank~\cite{Kiirikki2024OverlayAll}.
 Transitioning from a community-driven initiative to a fully public resource, the FAIRMD Lipids Databank is positioned to become a standard platform for structural chemistry of biomembranes, accessible and usable in a variety of contexts. While previous version has demonstrated a large interest~\cite{Kiirikki2024OverlayAll}, its implementation served a narrow expert community. The current release broadens its reach through enhanced usability, a cleaner architecture, and a polished workflows. This workpackage centers on the development and maintenance of mature, well-documented software---now available as a PyPI package---supported by clear policies, standardized data schemes, regular releases, and an automated system for data addition. Complemented by a well-indexed website with thorough cross-linking to related lipid projects, the NMRlipids Databank institutionalizes best practices in lipid bilayer data management, significantly lowering the barrier to entry for new users and collaborators.
 
 The robust data flow at the core of the NMRlipids Databank has demonstrated its resilience and adaptability, remaining unchanged even through a series of major refactorings. By providing clear documentation, schemes, and code examples, we offer a reusable architectural template for related experiment-validated simulation repositories. The successful expansion to include lipid monolayer data---now maintained in a dedicated NMRlipids Monolayer Bank repository---highlights the system’s flexibility and scalability, establishing a practical model for future extensions and specialized databanks.
@@ -366,7 +716,23 @@ The robust data flow at the core of the NMRlipids Databank has demonstrated its 
 By establishing data-wrangling procedures, the NMRlipids Databank now offers high-quality, annotated resources that meet the standards of leading chemistry data repositories. The availability of an API, along with continuously deliverable, ready-to-go datasets, lowers the threshold for entry into bilayer structural data. By integrating a cheminformatics dimension, the databank paves the way for machine learning studies that connect the atomistic structure of lipid bilayers' constituents with experimentally observed properties. This positions the NMRlipids Databank as a valuable and interoperable tool for the wider scientific and cheminformatics communities.
 
 \section*{Author contributions}
-\hl{Filled in Nov2025 according to author-written contribution strings.}
+
+\hl{\textit{HA}:}
+\textit{KB}: metadata schema development and enrichment;
+\hl{\textit{PB}:}
+\textit{MD}: implementation of the UI and contribution to the code and metadata.
+\textit{FH}: Obtaining experimental and simulation data for cardiolipins, developing ssNMR metadata.
+\hl{
+\textit{MSM}:
+\textit{SO}:
+}
+\textit{MS}:\hl{development of the workflows for data-wrangling and CI/CD; package code development and reviewing};
+\textit{MM}: \hl{supplement the project with additional simulations for PUFA-containing lipids};
+\textit{NR}: \hl{supervision of the PUFA-related work package, manuscript review\&editing};
+\textit{FL}: \hl{creation of the monolayer version of the databank};
+{RGF\&\'{A}P}: \hl{supervision of the monolayers-related work package, manuscript review\&editing};
+\textit{AMN}: Code\&documentation writting and reviewing; manuscript writting; technical leading; data mining, addition, and supervision.
+\textit{BK}: Backend scientific code architecture development and reviewing, manuscript writing.
 
 \section*{Conflicts of interest}
 
@@ -383,6 +749,8 @@ Web components of the project are available in the \href{https://github.com/NMRl
 Source molecular dynamics trajectories referenced in our metadata catalogue are archived and freely available on Zenodo (links are provided for each individual system in the Databank).
 
 \section*{Acknowledgements}
+
+The authors acknowledge the OSCARS project, which has received funding from the European Commission’s Horizon Europe Research and Innovation programme under grant agreement No. 101129751.
 
 MSM was supported by the Trond Mohn Foundation (BFS2017TMT01). FSL thanks the Xunta de Galicia and the Axencia Galega de Innovación for his predoctoral contract (02\_IN606D\_2022\_2667887).
 
