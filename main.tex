@@ -166,7 +166,7 @@ Pavel Buslaev,\textit{$^b$}
 Michael Dondrup,\textit{$^z$}
 Rebeca Garcia-Fandino,\textit{$^x$}
 Julianne Hoeflich,\textit{$^c$}
-Ferdinand H\"orstel,\textif{$^h$}
+ Ferdinand H\"orstel,\textit{$^h$}
 Batuhan Kav\textit{$^n$},
 Patrik Kula,\textit{$^w$}
 Philip Loche,\textit{$^d$}
@@ -232,7 +232,16 @@ An essential outcome of the Databank is the provision of high-quality datasets o
 
 \hl{cite MDDB stuff}
 
-NMRlipids Databank is a community-driven, open-for-all database featuring programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes~\cite{Kiirikki2024OverlayAll}. NMRlipids Databank was originally developed in the NMRlipids Open Collaboration project~\cite{??}. Besides its focus on lipid bilayers, NMRlipids Databank has two key features that distinguish it from the other emerging MD simulation databanks: the overlay structure and quality evaluation. Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure. Quality evaluation enables force field development and the selection of the best force fields for a given application.
+NMRlipids Databank is a community-driven, open-for-all database featuring
+programmatic access to quality-evaluated atom-resolution molecular dynamics
+simulations of artificial lipid membranes~\cite{Kiirikki2024OverlayAll}.
+NMRlipids Databank was originally developed in the NMRlipids Open Collaboration
+project\hl{[?]}. Besides its focus on lipid bilayers, NMRlipids Databank has two key
+features that distinguish it from the other emerging MD simulation databanks:
+the overlay structure and quality evaluation. Overlay structure enables
+efficient upcycling of MD simulations for data-driven and ML applications with
+minimal investment in new infrastructure. Quality evaluation enables force field
+development and the selection of the best force fields for a given application.
 
 While NMRlipids Databank is fully functional and has been used to evaluate lipid bilayer simulation qualities~\cite{Kurki2024Solid-StateDehydration,Antila2024EvaluatingExperiments} and machine learning~\cite{Levine2025TheEvaluations}, its full potential has not been released due to suboptimal implementation of user interfaces. On the other hand, while it contains all the relevant metadata, it was not reported in standard formats that are required for interoperability with other databases with related information, such as LIPIDMAPS~\cite{Conroy2024}. Furthermore, while the databank theoretically provided access to large amounts of data potentially useful for further data-driven approaches, only a few datasets were readily provided (area per lipid, membrane thickness, electron densities, X-ray scattering form factors, and NMR order parameters), and these were not in a standard format.
 
@@ -376,7 +385,7 @@ As we already mentioned, FAIRmd Lipids Databank does not store the raw data, so 
 
 We store raw data neither for experiments nor for simulations; however, the pointer to the raw MD data is obligatory, as the databank management system continuously uses raw data to maintain the core characterisation data if there are any changes in the processing pipelines.
 
-The project offers easy access to simulations, namely, our API has a dedicated \texttt{UniverseConstructor} class that can be easily utilised to download underlying raw MD data and/or build a \texttt{Universe} object---a basic MDAnalysis~\cite{Gowers2016MDAnalysis:Simulations} entity for analysing simulations in Python. This behaviour was invented previously in the old NMRlipids Databank as a function called \texttt{system2mdanalysis\_universe}, but was crucially refactored for more flexible usage. More robust communication with Zenodo, described in \textit{fairmd.lipids.databankio}, supports both retries in case of a connection ``blink'' and resuming file download on crash.
+The project offers easy access to simulations, namely, our API has a dedicated \texttt{UniverseConstructor} class that can be easily utilised to download underlying raw MD data and/or build a \texttt{Universe} object---a basic MDAnalysis~\cite{Gowers2019MDAnalysis} entity for analysing simulations in Python. This behaviour was invented previously in the old NMRlipids Databank as a function called \texttt{system2mdanalysis\_universe}, but was crucially refactored for more flexible usage. More robust communication with Zenodo, described in \textit{fairmd.lipids.databankio}, supports both retries in case of a connection ``blink'' and resuming file download on crash.
 
 
 \subsection{Databank-management system}
@@ -494,7 +503,7 @@ Starting from version 1.3, we use MAICoS (Molecular Analysis for Interfacial and
 
 \subsection{Update form factor quality estimation}
 
-The form-factor quality value in the legacy NMRLipids databank was estimated as a distance between the first cusp after 0.1~\AA$^{-1}$. As OP quality has the meaning of probability and the positive direction (the bigger the better), FF quality had a completely different scale and the opposite direction (the bigger the worse). To be able to construct a combined quality, we decided to redefine the quality definition.
+The form-factor quality value in the legacy NMRLipids databank was estimated as a distance between the first cusp after 0.1~$\text{\AA}^{-1}$. As OP quality has the meaning of probability and the positive direction (the bigger the better), FF quality had a completely different scale and the opposite direction (the bigger the worse). To be able to construct a combined quality, we decided to redefine the quality definition.
 
 Starting from version 1.5.1, FAIRMD Lipids uses the following equation for the form factor quality:
 \begin{equation}
@@ -509,9 +518,9 @@ where $Q_\mathrm{distance}$ measures how far the first cusp is, $Q_\mathrm{certa
     &Q_\mathrm{confidence}  = \exp{\left( -\frac{1}{Z_\mathrm{ref}^2} \frac{(x_e - x_s)^2}{\sigma^2_e+\sigma^2_s} \right)}
 \end{aligned}
 \end{equation}
-where $x_e \pm \sigma_e$ is the value-error pair for experimental position of the first cusp, $x_s \pm \sigma_s$ is the same for the position in the simulations; $\Delta_\mathrm{ff}$ = 0.02~$\AA^{-1}$ stands for the shift at X-axis that we consider to be a significant shift for a form factor cusp; $\Delta_\mathrm{err}$ = 0.01~$\AA^{-1}$ sets up an error that we consider large; $Z_\mathrm{ref}$ $\approx$ 1.8 sets up a reference for \textit{z}-score.
+where $x_e \pm \sigma_e$ is the value-error pair for experimental position of the first cusp, $x_s \pm \sigma_s$ is the same for the position in the simulations; $\Delta_\mathrm{ff}$ = 0.02~$\text{\AA}^{-1}$ stands for the shift at X-axis that we consider to be a significant shift for a form factor cusp; $\Delta_\mathrm{err}$ = 0.01~$\text{\AA}^{-1}$ sets up an error that we consider large; $Z_\mathrm{ref}$ $\approx$ 1.8 sets up a reference for \textit{z}-score.
 
-The error of the cusp position ($x_{e,s}$) is determined from the covariance of the parabolic fit of the FF curve in the 0.03 $\AA$-vicinity of the cusp.
+The error of the cusp position ($x_{e,s}$) is determined from the covariance of the parabolic fit of the FF curve in the 0.03~$\text{\AA}$-vicinity of the cusp.
 Parameters of the fit and covariance matrix are determined by \texttt{scipy.optimize.curve\_fit} method that uses the Levenberg-Marquardt method. It takes into account both probable inaccuracy in peak detection because of fussy datapoints and the error at the Y-axis provided together with experimental or simulated FF-curve.
 
 \clearpage
@@ -533,7 +542,7 @@ Linoleic, arachidonic, and osbond are $\omega$-6--acids, whereas docosohexaenoic
 Within this lipid class, the databank has 58 simulations with PUFA-lipids and 12 experiments---10 ssNMR and
 2 SAXS---with (18:0/22:5)PC, (18:0/22:6)PC or SDPC, (16:0/22:6)PC or PDPC, (16:0,20:4)PC, and (18:2)$\times$4-CL or TLCL (CL=cardiolipin).
 
-All the simulations with PUFA-lipids were performed in CHARMM36 force field~\cite{Klauda20100}.
+All the simulations with PUFA-lipids were performed in CHARMM36 force field~\cite{Klauda2010}.
 For $\omega$-6 fatty acids, we possess only NMR experimental data, and it is in relatively good agreement with the simulations (\cref{fig:s:w6fas}A). 
 For the discrepancies in the first double bond in arachidonic acid shown in the figure, we cannot exclude an NMR assignment failure. When there are many \textit{sp2} carbons in one chain, it could be hard to attribute them precisely on the $^13$C spectrum without 2D NMR methods~\cite{Ollila2007PolyunsaturationProfiles}. Nevertheless, despite overall agreement, we can mention that order parameter values have a bit higher absolute values than the experimental ones for all three compared fatty acids.
 
@@ -589,7 +598,7 @@ Next four datasets are calculated from the snapshot of the Databank by a semi-au
 
 Both ELECSIM and DIELSIM are computed by MAICoS~\cite{loche:hal-04834788v1} using the internal \texttt{fairmd.lipids} API, but they are not stored in the main database as core characterisation properties. The overview of these datasets is given in \Cref{fig:ds:maicos}A. Note that this data is particularly sensitive to solution composition, namely to both ionic strength and ion adsorption on the membrane--water interface (\Cref{fig:ds:maicos}B,C). Thus, we store the anchor together with profiles, as the membrane center is not a good anchor for the surfaces.
 
-TEFFSIM dataset was created utilizing the databank API in a custom script provided in ~\cite{XXX} as correlation functions are costly to calculate and not stored in the main database. Due to the cost, some large trajectories were excluded from the calculation. The correlation function and the effective correlation time quantification follow the stragegy outlined in ~\cite{AntilaBenchmarking}. The dataset is accompanied by a notebook outlining the calculation of R1 relaxation rates at the desired frequency from the dataset for further processing. The range of effective correlation times included in the dataset is visualized in SI figures ~\ref{fig:teffdataset}.
+TEFFSIM dataset was created utilizing the databank API in a custom script as correlation functions are costly to calculate and not stored in the main database. Due to the cost, some large trajectories were excluded from the calculation. The correlation function and the effective correlation time quantification follow the stragegy outlined in ~\cite{AntilaBenchmarking}. The dataset is accompanied by a notebook outlining the calculation of R1 relaxation rates at the desired frequency from the dataset for further processing. The range of effective correlation times included in the dataset is visualized in the SI.
 
 
 The datasets allow statistical inference from explanatory variables to response variables. \Cref{tab:dsdesign} demonstrates possible statistical designs.

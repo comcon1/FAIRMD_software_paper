@@ -1,1 +1,26 @@
-main.pdf
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+*.bcf
+*.run.xml
+
+# External-document build output configured in latexmkrc
+output-subdoc/
+
+# Main and supplementary rendered documents are generated locally.
+/main.pdf
+/supplementary.pdf
