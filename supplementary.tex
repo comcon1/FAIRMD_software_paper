@@ -194,26 +194,26 @@ Alexey M. Nesterenko*}
 \label{sec:s:pufa}
 
 We built six PUFA-containing lipid bilayers matching the available experiments in terms of lipid composition and hydration (\Cref{tab:pufa-systems}).
-The bilayers were built using CHARMM-GUI, and explicit TIP3P water molecules were added.
+The bilayers were built using CHARMM-GUI~\cite{Jo2008CHARMMGUI,Lee2016CHARMMGUI}, and explicit TIP3P water molecules were added~\cite{Jorgensen1983ComparisonPotential}.
 Each bilayer comprised 256~lipid molecules, with 128~lipids in each leaflet.
 The hydration level was set to 50~wt\%, corresponding to 42--48~water molecules per lipid depending on the molecular weight of the lipid.
 Since all lipids are zwitterionic, no counterions were needed; only the PAPC system contained 80~mM KCl, as in the experimental setup (\Cref{tab:pufa-systems}).
 For systems with deuterated acyl chains in the experiments, the masses of the corresponding hydrogen atoms were set to that of deuterium.
-All simulations were performed using NAMD v3.0.2 with the CHARMM36 force field.
+All simulations were performed using NAMD v3.0.2~\cite{Phillips2020ScalableMolecular} with the CHARMM36 force field~\cite{Klauda2010,Klauda2012ImprovingPUFA}.
 After assembly, the membrane systems were first subjected to energy minimization with conjugate gradients for 10,000~steps.
 Six consecutive equilibration stages were then performed using the default CHARMM-GUI equilibration protocol.
-During the 150~ns equilibration, restraints were gradually released from the water and lipid molecules.
+During the 150~ns equilibration, restraints were gradually released from the water and lipid molecules, similar to those used by Jo et al.~\cite{Jo2007AutomatedBuilder}.
 Production runs were subsequently performed for 500~ns using the coordinates and velocities from the final equilibration step.
 All production runs used a 2~fs integration step in the NPT ensemble.
 The temperature and pressure were set to 303.15~K and 1~bar, respectively.
 Langevin dynamics with a temperature damping coefficient of 1.0 and the Langevin piston method with an oscillation period of 50~fs and a damping timescale of 25~fs were used to control the temperature and pressure, respectively.
 The ratio of the unit cell in the $x$--$y$ plane was kept constant.
-All bonds involving hydrogen atoms were constrained using SHAKE/RATTLE, and water molecules were kept rigid using SETTLE.
-Electrostatic potentials were calculated using the particle mesh Ewald (PME) method.
+All bonds involving hydrogen atoms were constrained using SHAKE/RATTLE~\cite{Andersen1983Rattle}, and water molecules were kept rigid using SETTLE~\cite{Miyamoto1992Settle}.
+Electrostatic potentials were calculated using the particle mesh Ewald (PME) method~\cite{Essmann1995SmoothPME}.
 A Lennard--Jones switching function from 10~to~12~$\mathrm{\AA}$ was used for van der Waals interactions.
 Two independent replicas were run for each system.
 The simulation conditions are summarized in \Cref{tab:pufa-systems}.
-All simulation trajectories were uploaded to Zenodo.
+All simulation trajectories were uploaded to Zenodo and acquired to the Databank with the indexes mentioned in last column.
 
 \begin{table*}[!hbt]
 \centering
