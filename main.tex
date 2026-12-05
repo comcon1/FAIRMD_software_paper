@@ -529,21 +529,40 @@ Parameters of the fit and covariance matrix are determined by \texttt{scipy.opti
 
 \subsection{Improved lipid diversity}
 
-The databank is continuously growing. At the moment of July 2026 (release v1.5.3), it has 885 MD trajectories
-and 104 experimental records. The total number of different lipid molecules was 63 (+2 differently protonated forms). 
-The project currently has 46 glycerophospholipids (+2 charge forms), 6 sphingolipids, and three sterols.
+The databank is continuously growing. As of July 2026 (release v1.5.3), it has 885 MD trajectories
+and 104 experimental records. The total number of different lipid molecules is 63 (+2 differently protonated forms).
+The project currently has 46 glycerophospholipids (+2 charged forms), 6 sphingolipids, and three sterols.
 The remaining 8 in-membrane molecules contain two diacylglycerols, three synthetic surfactants, and three linear alkanes.
 Among all the lipids, there are 14 different fatty acids.
 
 Around 20 new membrane molecules have been added since the previously published version \href{https://github.com/NMRLipids/MuseumDatabank/releases/tag/v.1.0.1}{NMRlipids Databank v1.0.1} was released~\cite{Kiirikki2024OverlayAll}.
 Among other contributions, we especially want to mention improved coverage of lipids containing polyunsaturated fatty acids (PUFA).
-In total, the Databank has 18 lipids containing 4 PUFAs: linoleic (18:2), isolinoleic (6,9-octadienoic), arachidonic (20:4), docosohexaenoic (22:6), and osbond (22:5) acids.
-Linoleic, arachidonic, and osbond are $\omega$-6--acids, whereas docosohexaenoic acid (DHA) is of $\omega$-3--class.
-Within this lipid class, the databank has 58 simulations with PUFA-lipids and 12 experiments---10 ssNMR and
-2 SAXS---with (18:0/22:5)PC, (18:0/22:6)PC or SDPC, (16:0/22:6)PC or PDPC, (16:0,20:4)PC, and (18:2)$\times$4-CL or TLCL (CL=cardiolipin).
+In total, the Databank has 18 lipids containing 4 PUFAs: linoleic (18:2), isolinoleic (6,9-octadienoic), arachidonic (20:4), docosahexaenoic (22:6), and osbond (22:5) acids.
+Linoleic, arachidonic, and osbond are $\omega$-6--acids, whereas docosahexaenoic acid is of the $\omega$-3--class.
+Within the class of PUFA-containing lipids, the databank has 58 simulations with PUFA-lipids and 12 experiments: 10 ssNMR covering (18:0/22:6)PC or SDPC, (18:0/22:5)PC, (16:0,20:4)PC or PAPC, (18:2)$\times$4-CL or TLCL (CL=cardiolipin), and (16:0/18:2$\Delta$6,9)PC, and 2 SAXS experiments covering SDPC and (16:0/22:6)PC or PDPC.
 
-All the simulations with PUFA-lipids were performed in CHARMM36 force field~\cite{Klauda2010}.
-For $\omega$-6 fatty acids, we possess only NMR experimental data, and it is in relatively good agreement with the simulations (\cref{fig:s:w6fas}A). 
+All the PUFAs simulations in the databank were performed with the CHARMM36 force
+field~\cite{Klauda2010}. Details of the simulation protocol used to simulate the
+recent batch of PUFA-containing systems are provided in the Supplementary
+Information.
+
+\begin{figure*}[hbt!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{suppl/w6-group-by-FAs.pdf}
+    \caption{
+    \label{fig:s:w6fas}
+    \textbf{Segmental order parameters of $\omega$-6 fatty acid group of phosphatidylcholine lipids}: linoleic acid 18:2$\omega$-6, arachidonic acid 20:4$\omega$-6, and osbond acid 22:5$\omega$-6.
+    %
+    \textbf{A.} Order parameters from paired simulations and experiments. For osbond acid, combined $^2$H/$^1$H-$^{13}$C ssNMR measurements for the (d35-18:0)/22:5-PC lamellar phase~\cite{Eldho2003PolyunsaturatedBond} are shown against the NAMD simulation of the same composition (ID 904, this study).
+    For arachidonic acid, the $^2$H ssNMR measurement of the 16:0/(d8-20:5)-PC lamellar phase~\cite{Rajamoorthi1991BilayersSpectroscopy} is shown against the pure NAMD simulation of the same composition (ID 907, this study).
+    Red arrows indicate crucial discrepancies between simulation and experiment.
+    For linoleic acid, the $^1$H-$^{13}$C ssNMR measurements of the lamellar phase of 18:2-cardiolipin (this study) are shown against GROMACS simulation of the pure bilayer (ID 825). CHARMM36 force field is used in all cases.
+    %
+    \textbf{B.} Order parameters for the last 10 carbons of all three $\omega$-6 fatty acids, averaged across all lipids from all simulations in the databank.
+    }
+\end{figure*}
+
+For $\omega$-6 fatty acids, we possess only NMR experimental data, and it is in relatively good agreement with the simulations (\cref{fig:s:w6fas}A).
 For the discrepancies in the first double bond in arachidonic acid shown in the figure, we cannot exclude an NMR assignment failure. When there are many \textit{sp2} carbons in one chain, it could be hard to attribute them precisely on the $^13$C spectrum without 2D NMR methods~\cite{Ollila2007PolyunsaturationProfiles}. Nevertheless, despite overall agreement, we can mention that order parameter values have a bit higher absolute values than the experimental ones for all three compared fatty acids.
 
 DHA-containing lipids---SDPC and PDPC---have both NMR and SAXS data for comparison (\cref{fig:s:w3fas}).
