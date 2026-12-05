@@ -66,6 +66,8 @@
 }
 \lstset{style=mystyle}
 
+\newcommand{\databankid}[1]{\href{https://lipids.fairmd.org/trajectories/#1}{#1}}
+
 
 \begin{document}
 
@@ -97,6 +99,8 @@
 {\noindent\makebox[0pt][r]{\@thefnmark\,}#1}
 \makeatother 
 \renewcommand{\figurename}{\small{Fig.}~}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
 \sectionfont{\sffamily\Large}
 \subsectionfont{\normalsize}
 \subsubsectionfont{\bf}
@@ -186,51 +190,66 @@ Alexey M. Nesterenko*}
 \vspace{1cm}
 \section{PUFA lipids in the Databank}
 
-\textbf{Computational Details} 
+\subsection{Computational details for recently added PUFA simulations}
+\label{sec:s:pufa}
 
-We built six PUFA-containing lipid bilayers matching the conditions of the available experiments in terms of lipid components and hydration (\textbf{Table Sxx}). The bilayers were built using CHARMM-GUI and explicit TIP3P water molecules were added. Bilayers comprised 256 lipid molecules (128 lipids for each leaflet). The hydration level was set to 50 wt\%, corresponding to 42–48 water molecules per lipid depending on the molecular weight of the lipid. Since all the lipids are zwitterionic, no counterions were needed, only the PAPC system contained 80 mM KCl, as in the experimental setup (\textbf{Table Sxx}). For the systems with deuterated acyl chains in the experiments, the masses of the corresponding hydrogen atoms were set to that of deuterium. All simulations were performed using NAMD v3.0.2 with the CHARMM36 force field. After the membrane systems were assembled, the systems were first subjected to energy minimization with conjugate gradients (10,000 steps). Then, six consecutive equilibrations were performed using the default equilibration protocol of CHARMM-GUI. During 150 ns equilibrations, restraints were gradually released from the water and lipid molecules, similar to those used by Jo et al.. Next, the production runs were performed for 500 ns using the coordinates and velocities of the last step of the equilibration run. All of the production runs were done with an integration step of 2 fs in the NPT ensemble. The temperature and pressure were set at 303.15 K and 1 bar, respectively. Langevin dynamics with a temperature damping coefficient of 1.0, and the Langevin piston method with an oscillation period of 50 fs and a damping timescale of 25 fs, were used to control the temperature and pressure, respectively. The ratio of the unit cell in the x–y plane was kept constant. All bonds involving hydrogen atoms were constrained using SHAKE/RATTLE, and water molecules were kept rigid using SETTLE. Electrostatic potentials were calculated using the particle mesh Ewald (PME) method. A Lennard-Jones switching function of 10–12 Å was used for van der Waals interactions. For each of the systems, we ran two independent replicas. The simulation conditions are summarized in Table S1. All simulation trajectories were uploaded to Zenodo. 
+We built six PUFA-containing lipid bilayers matching the available experiments in terms of lipid composition and hydration (\Cref{tab:pufa-systems}).
+The bilayers were built using CHARMM-GUI, and explicit TIP3P water molecules were added.
+Each bilayer comprised 256~lipid molecules, with 128~lipids in each leaflet.
+The hydration level was set to 50~wt\%, corresponding to 42--48~water molecules per lipid depending on the molecular weight of the lipid.
+Since all lipids are zwitterionic, no counterions were needed; only the PAPC system contained 80~mM KCl, as in the experimental setup (\Cref{tab:pufa-systems}).
+For systems with deuterated acyl chains in the experiments, the masses of the corresponding hydrogen atoms were set to that of deuterium.
+All simulations were performed using NAMD v3.0.2 with the CHARMM36 force field.
+After assembly, the membrane systems were first subjected to energy minimization with conjugate gradients for 10,000~steps.
+Six consecutive equilibration stages were then performed using the default CHARMM-GUI equilibration protocol.
+During the 150~ns equilibration, restraints were gradually released from the water and lipid molecules.
+Production runs were subsequently performed for 500~ns using the coordinates and velocities from the final equilibration step.
+All production runs used a 2~fs integration step in the NPT ensemble.
+The temperature and pressure were set to 303.15~K and 1~bar, respectively.
+Langevin dynamics with a temperature damping coefficient of 1.0 and the Langevin piston method with an oscillation period of 50~fs and a damping timescale of 25~fs were used to control the temperature and pressure, respectively.
+The ratio of the unit cell in the $x$--$y$ plane was kept constant.
+All bonds involving hydrogen atoms were constrained using SHAKE/RATTLE, and water molecules were kept rigid using SETTLE.
+Electrostatic potentials were calculated using the particle mesh Ewald (PME) method.
+A Lennard--Jones switching function from 10~to~12~$\mathrm{\AA}$ was used for van der Waals interactions.
+Two independent replicas were run for each system.
+The simulation conditions are summarized in \Cref{tab:pufa-systems}.
+All simulation trajectories were uploaded to Zenodo.
 
-\textbf{Table Sxx: }Simulated PUFA-containing bilayers and the corresponding experimental conditions. 
-
-\begin{table}
+\begin{table*}[!hbt]
 \centering
+\caption{
+    \label{tab:pufa-systems}
+    Additional pure bilayer simulations performed as a focused effort on expanding coverage of PUFA lipids in the databank.
+}
 
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{| l | l | l | l | l | l | l | l |}
 \hline
-\textbf{Lipid bilayer}  & \textbf{System name}  & \textbf{sn-1 / sn-2}  & \textbf{Deuteration}  & \textbf{Water/lipid}  & \textbf{Concentration}  & \textbf{T (K)}  & \textbf{Exp. ref.}  \\
+\textbf{PUFA name}  & \textbf{Lipid name}  & \textbf{Deuteration}  & \textbf{Water/lipid}  & \textbf{Solution}  & \textbf{T (K)}  & \textbf{Exp. ref.} & \textbf{Databank ID} \\
 \hline
-100\% SDPC  & Docosahexaenoic  & 18:0 / 22:6  & sn-1 (18:0)  & 48  & –  & 303.15  & NMR [Ref. 1]  \\
+Docosahexaenoic  & 18:0 / 22:6 PC  & sn-1 (18:0)  & 48  & ---  & 303.15  & NMR~\cite{Eldho2003PolyunsaturatedBond} & \databankid{899}, \databankid{900} \\
 \hline
-100\% SDPC  & Osbond  & 18:0 / 22:5  & sn-1 (18:0)  & 48  & –  & 303.15  & NMR [Ref. 1]  \\
+Osbond  & 18:0 / 22:5 PC  & sn-1 (18:0)  & 48  & ---  & 303.15  & NMR~\cite{Eldho2003PolyunsaturatedBond} & \databankid{904}, \databankid{905} \\
 \hline
-100\% SDPC  & Docosahexaenoic  & 18:0 / 22:6  & –  & 46  & –  & 303.15  & SAXS [Ref. 2]  \\
+Docosahexaenoic  & 18:0 / 22:6 PC  & ---  & 46  & ---  & 303.15  & SAXS~\cite{Marquardt2020TheData} & \databankid{894}, \databankid{901} \\
 \hline
-100\% PDPC  & Docosahexaenoic  & 16:0 / 22:6  & –  & 45  & –  & 303.15  & SAXS [Ref. 2]  \\
+Docosahexaenoic  & 16:0 / 22:6 PC  & ---  & 45  & ---  & 303.15  & SAXS~\cite{Marquardt2020TheData} & \databankid{902}, \databankid{903} \\
 \hline
-100\% PAPC  & Arachidonic  & 16:0 / 20:4  & sn-1 (16:0)  & 45  & 80 mM KCl  & 303.15  & NMR [Ref. 3]  \\
+Arachidonic  & 16:0 / 20:4 PC  & sn-1 (16:0)  & 45  & 80~mM KCl  & 303.15  & NMR~\cite{Rajamoorthi1991BilayersSpectroscopy} & \databankid{907}, \databankid{909} \\
 \hline
-100\% PiLPC  & Isolinoleic  & 16:0 / 18:2 (Δ6,9)  & –  & 42  & –  & 303.15  & NMR [Ref. 4]  \\
+Isolinoleic  & 16:0 / 18:2 ($\Delta$6,9) PC  & ---  & 42  & ---  & 303.15  & NMR~\cite{Baenziger1991AverageStructural} & \databankid{906}, \databankid{908} \\
 \hline
 
-\end{tabular}
-
-\end{table}
-
-Ref 1: https://doi.org/10.1021/ja029029o 
-
-Ref 2: https://doi.org/10.1016/j.chemphyslip.2020.104892 
-
-Ref 3: https://doi.org/10.1021/bi00231a015 
-
-Ref 4: https://doi.org/10.1021/bi00218a003 
-
+\end{tabular}%
+}
+\end{table*}
 
 \begin{figure*}[hbt!]
     \centering
     \includegraphics[width=0.6\linewidth]{suppl/w6_sized.pdf}
     \caption{
     \label{fig:s:w6heatmap}
-    \textbf{Clusterized heatmap of segmental order parameters of the last 10 atoms of $\omega$-6 fatty acids.} 
+    \textbf{Clusterized heatmap of segmental order parameters of the last 10~atoms of $\omega$-6 fatty acids.} 
     The lipid name is given in the label, and the position of the fatty acid (``sn-1'' or ``sn-2'') is given in brackets. Linoleic acid 18:2$\omega$-6 (``L'' or ``Li''), arachidonic acid (``A'') 20:4$\omega$-6, and osbond acid (``D5'') 22:5$\omega$-6 are plotted.
     }
 \end{figure*}
