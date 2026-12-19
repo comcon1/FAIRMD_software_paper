@@ -593,8 +593,10 @@ where $Q_\mathrm{distance}$ measures how far the first cusp is, $Q_\mathrm{certa
 where $x_e \pm \sigma_e$ is the value-error pair for experimental position of the first cusp, $x_s \pm \sigma_s$ is the same for the position in the simulations; $\Delta_\mathrm{ff}$ = 0.02~$\text{\AA}^{-1}$ stands for the shift at X-axis that we consider to be a significant shift for a form factor cusp; $\Delta_\mathrm{err}$ = 0.01~$\text{\AA}^{-1}$ sets up an error that we consider large; $Z_\mathrm{ref}$ $\approx$ 1.8 sets up a reference for \textit{z}-score.
 
 The error of the cusp position ($x_{e,s}$) is determined from the covariance of the parabolic fit of the FF curve in the 0.03~$\text{\AA}$-vicinity of the cusp.
-Parameters of the fit and covariance matrix are determined by \texttt{scipy. optimise.curve\_fit} method that uses the Levenberg-Marquardt method.
+Parameters of the fit and covariance matrix are determined by \texttt{scipy.optimize.curve\_fit} method that uses the Levenberg-Marquardt method.
 It takes into account both probable inaccuracy in peak detection because of fussy data points and the error on the Y-axis provided together with the experimental or simulated FF-curve.
+The relationship between the legacy and new quality estimates after reevaluation of the same simulation--experiment pairings is shown in \Cref{fig:s:ff-quality}.
+The figure clearly demonstrates that there is no clear one-to-one dependency between the old and new scores because the old score did not take into account the uncertainty of the cusp position.
 
 \clearpage
 \section{Outcomes}
