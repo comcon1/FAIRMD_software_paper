@@ -101,6 +101,7 @@
 \renewcommand{\figurename}{\small{Fig.}~}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
 \sectionfont{\sffamily\Large}
 \subsectionfont{\normalsize}
 \subsubsectionfont{\bf}
@@ -222,7 +223,7 @@ All simulation trajectories were uploaded to Zenodo and acquired to the Databank
 \centering
 \caption{
     \label{tab:pufa-systems}
-    Additional pure bilayer simulations performed as a focused effort on expanding coverage of PUFA lipids in the databank.
+    Additional pure bilayer simulations performed as a focused effort on expanding coverage of PUFA lipids in the Databank.
 }
 
 \resizebox{\textwidth}{!}{%
@@ -267,6 +268,21 @@ Isolinoleic  & 16:0 / 18:2 ($\Delta$6,9) PC  & ---  & 42  & ---  & 303.15  & NMR
      \textbf{C} Segmental order parameters of DHA were measured by ssNMR for the lamellar phase of (d35-18:0)/22:6-PC~\cite{Eldho2003PolyunsaturatedBond} and from MD simulations of the corresponding system (this paper; IDs 899, 900).
     }
 \end{figure*}
+
+\section{New metadata for experimental records}
+\label{s:exp:metadata}
+
+\subsection{SAXS-specific metadata}
+\label{s:saxs:metadata}
+
+The required metadata for X-ray scattering form factor deposition is intended to contain enough information to assess data collection parameters and data quality interpretation. Each deposition should minimally include the data collection source (e.g., synchrotron beamline), the detector type used, detector distance, and incident beam wavelength. The data q-range should be included for convenience. Additionally, certain experimental details should be included:
+\begin{enumerate}
+\item Data type, to detail whether a chromatography step was included during data collection, as this is often used to characterise complex samples.
+\item Exposure time per frame and number of collected frames, to assess the level of radiation damage on the sample and exclude any radiation-induced effects on the scattering data.
+\item Sample type, to detail whether isotropic or oriented samples were used, and what kind of lipid particles were present in the sample.
+\end{enumerate}
+
+A complete table of additional metadata fields for SAXS is provided \href{https://databank.readthedocs.io/stable/schemas/experiment_metadata.html#scattering-specific-fields}{in the \texttt{fairmd.lipids} documentation portal}.
 
 \begin{figure*}[hbt!]
     \centering
