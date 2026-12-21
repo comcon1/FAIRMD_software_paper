@@ -232,7 +232,7 @@ However, lipid bilayers, the main structural component of cell membranes, remain
 %however, their structural behaviour attracts the same level of interest because it shapes all processes occurring within the membrane environment.
 Lipid bilayers can be studied effectively by combining small-angle X-ray scattering (SAXS), solid-state nuclear magnetic resonance (ssNMR), and molecular dynamics (MD) simulations~\cite{ollila16}. 
 
-The NMRlipids Databank provides openly accessible MD simulations that are evaluated against experimental NMR and scattering data~\cite{Kiirikki2024OverlayAll}. These simulations can used to find experimentally validated conformational ensembles of lipid bilayers, but more data are needed to extend its coverage of lipid types and bilayer compositions. X-ray scattering databases already exist for easy data sharing with minimal curation (Simple 
+The NMRlipids Databank, developed in the NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}), provides openly accessible MD simulations that are evaluated against experimental NMR and scattering data~\cite{Kiirikki2024OverlayAll}. These simulations can used to find experimentally validated conformational ensembles of lipid bilayers, but more data are needed to extend its coverage of lipid types and bilayer compositions. X-ray scattering databases already exist for easy data sharing with minimal curation (Simple 
 Scattering~\cite{Kim2024SAXS}) and SAXS data of proteins and other macromolecules (SASBDB~\cite{Kikhney2020SASBDB:Data}) , but not for lipid bilayer data.
 Repositories for ssNMR data 
 also exist~\cite{Hoch2023BiologicalBank, Kang2020CCMRD:Carbohydrates,Steinbeck2023NFDI4ChemAChemistry}, but they 
@@ -246,27 +246,28 @@ A repository of molecular simulations has also become available recently~\cite{A
 specific metadata related to lipid simulations or quality evaluation against experiments.
 Finally, many places exist for structural data on lipid bilayers, but all lack the metadata needed to work with the data efficiently.
 
+%The FAIRMD Lipids Databank we present in this paper solves this problem by enabling systematic deposition of \textit{processed} SAXS data, ssNMR data, and simulated data, along with relevant metadata to connect experiments and simulations and reproduce data collection.
+%Our Databank is a community-driven, open-for-all database providing programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes.
+%The Databank was developed as an NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}) and had the name ``NMRlipids Databank''~\cite{Kiirikki2024OverlayAll}.
+%Beyond its focus on lipid bilayers, FAIRMD Lipids Databank has two key features that distinguish it from other emerging MD simulation databanks: overlay structure and quality evaluation.
+%Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure.
+%Quality evaluation enables force field development and the selection of the best force fields for a given application.
 
 
 While the original NMRlipids Databank is fully functional and has been used to evaluate lipid bilayer simulation quality~\cite {Kurki2024Solid-StateDehydration,Antila2024EvaluatingExperiments} and machine learning~\cite{Levine2025TheEvaluations}, its full potential has not been released due to suboptimal internal architecture and implementation.
-On the other hand, metadata standards did no enable full interoperability with other repositories, such as LIPIDMAPS~\cite{Conroy2024}.
+On the other hand, metadata standards did not enable full interoperability with other repositories, such as LIPIDMAPS~\cite{Conroy2024}.
 %Furthermore, while the Databank theoretically provided access to large amounts of data potentially useful 
-For further data-driven approaches, the NMRlipids databank provided readily calculated area per lipids, membrane thicknesses, electron densities, X-ray scattering form factors, and NMR order parameters, but not in a standard format directly ready for machine learning.
+For further data-driven approaches, the NMRlipids databank provided readily calculated area per lipids, membrane thicknesses, electron densities, X-ray scattering form factors, and NMR order parameters, but not in a standardized format that would be directly ready for machine learning.
 
-Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank, to highlight the improved findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data with lipid bilayers.
-The FAIRMD Lipids Databank includes several improvements over the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
-The codebase has been completely refined, providing more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation.
-Rich metadata now accompanies experiment and molecule entries to improve rapid accessibility of crucial data and interoperability with other databases.
-Datasets in a standardised format, ready for machine learning, are provided.
-These improvements also pave the way for extending the Databank to systems other than lipid bilayers, such as disordered proteins and lipid monolayers.
+Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank. It provides better findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data than the original NMRlipids databank.
+%The FAIRMD Lipids Databank includes several improvements over the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
+The complete refinement of the codebase provides more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation that facilitate the implementation of machine learning models and addition of new data.
+Better metadata for experiments and molecules improve rapid accessibility of crucial data and interoperability with other databases.
+Support for generating machine learning ready standardized datasets is provided and demonstrated for different applications. 
+%in a standardised format, ready for machine learning, are provided.
+The core principles of the original NMRlipids Databank, overlay structure, quality evaluation against experiments, full open access and community-driven development, are preserved.
 
-The FAIRMD Lipids Databank we present in this paper solves this problem by enabling systematic deposition of \textit{processed} SAXS data, ssNMR data, and simulated data, along with relevant metadata to connect experiments and simulations and reproduce data collection.
-Our Databank is a community-driven, open-for-all database providing programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes.
-The Databank was developed as an NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}) and had the name ``NMRlipids Databank''~\cite{Kiirikki2024OverlayAll}.
-Beyond its focus on lipid bilayers, FAIRMD Lipids Databank has two key features that distinguish it from other emerging MD simulation databanks: overlay structure and quality evaluation.
-Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure.
-Quality evaluation enables force field development and the selection of the best force fields for a given application.
-
+These improvements also pave the way for extending the Databank to systems other than lipid bilayers, such as disordered proteins and lipid monolayers. Moreover, the improved metadata descriptions for experimental data extend the value of the FAIRMD Lipids databank beyond MD simulations, making it an important resource for experimental data that are rarely collected in one place.
 
 
 \clearpage
