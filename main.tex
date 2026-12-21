@@ -226,36 +226,48 @@ An essential outcome of the Databank is the provision of high-quality datasets o
 \section{Introduction}
 
 
-Recent progress in structural biology relies to a great extent on the continuous accurate gathering of structural information from scattering and NMR experiments perfomred by the RCSB consortium~\cite{Berman2007TheData}.
-Lipid bilayers are not as well-structured macromolecular assemblies as proteins; however, their structural behaviour attracts the same level of interest because it shapes all processes occurring within the membrane environment.
-Because of their highly dynamic behaviour, lipid bilayers can be studied effectively only by combining physico-chemical experiments, namely small-angle X-ray scattering (SAXS) and solid-state nuclear magnetic resonance (ssNMR), with molecular dynamics (MD) simulations.
+Recent progress in structural biology relies to a great extent on the continuous accurate gathering of structural information from scattering and NMR experiments perfomred by the RCSB consortium~\cite{Berman2007TheData}, which has enabled the development of alphafold and other models for folded proteins~\cite{Jumper2021,Abramson2024,baek2021rosettafold}.
+However, lipid bilayers, the main structural component of cell membranes, remain beyond the reach of these approaches. Under biologically relevant conditions, lipids are in a fluid state and lack a fixed three-dimensional structure, and no well-established methods exist to determine their highly dynamic conformational ensembles.
+%not as well-structured macromolecular assemblies as proteins; 
+%however, their structural behaviour attracts the same level of interest because it shapes all processes occurring within the membrane environment.
+Lipid bilayers can be studied effectively by combining small-angle X-ray scattering (SAXS), solid-state nuclear magnetic resonance (ssNMR), and molecular dynamics (MD) simulations~\cite{ollila16}. 
 
-
-X-ray scattering databases already exist, but are intended either for easy data sharing with minimal curation (Simple 
-Scattering~\cite{Kim2024SAXS}) or are predominantly aimed at SAXS data deposition of proteins and other macromolecules (SASBDB~\cite{Kikhney2020SASBDB:Data}).
-Repositories for ssNMR data also exist~\cite{Hoch2023BiologicalBank, Kang2020CCMRD:Carbohydrates}.
-On the one hand, they focus on reporting chemical shifts that are not very relevant for describing lipid bilayer structure; on the other hand, they lack relevant metadata specific to lipid structures.
-Recently established NMRxive provides a good repository for source NMR data, including solid-state data~\cite{Steinbeck2023NFDI4ChemAChemistry}; however, it doesn't yet provide access to assigned CH order parameters. 
-A repository of molecular simulations has also become available recently~\cite{Amaro2025TheSimulations}; however, it's a general-purpose repository that is well suited for raw data, but lacks specific metadata related to lipid simulations.
-
+The NMRlipids Databank, developed in the NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}), provides openly accessible MD simulations that are evaluated against experimental NMR and scattering data~\cite{Kiirikki2024OverlayAll}. These simulations can used to find experimentally validated conformational ensembles of lipid bilayers, but more data are needed to extend its coverage of lipid types and bilayer compositions. X-ray scattering databases already exist for easy data sharing with minimal curation (Simple 
+Scattering~\cite{Kim2024SAXS}) and SAXS data of proteins and other macromolecules (SASBDB~\cite{Kikhney2020SASBDB:Data}) , but not for lipid bilayer data.
+Repositories for ssNMR data 
+also exist~\cite{Hoch2023BiologicalBank, Kang2020CCMRD:Carbohydrates,Steinbeck2023NFDI4ChemAChemistry}, but they 
+%On the one hand, they 
+%focus on reporting chemical shifts
+%that are not very relevant for describing lipid bilayer structure; on the other hand, they lack relevant metadata specific to lipid structures.
+%Recently established NMRxive provides a good repository for source NMR data, including solid-state data~\cite{Steinbeck2023NFDI4ChemAChemistry}; however, it 
+do not yet provide access to assigned CH order parameters that are essential for finding the most realistic MD simulations. 
+A repository of molecular simulations has also become available recently~\cite{Amaro2025TheSimulations}, but it does not contain data for lipids beyond the NMRlipids content and does not provide 
+%; however, it's a general-purpose repository that is well suited for raw data, but lacks 
+specific metadata related to lipid simulations or quality evaluation against experiments.
 Finally, many places exist for structural data on lipid bilayers, but all lack the metadata needed to work with the data efficiently.
-The FAIRMD Lipids Databank we present in this paper solves this problem by enabling systematic deposition of \textit{processed} SAXS data, ssNMR data, and simulated data, along with relevant metadata to connect experiments and simulations and reproduce data collection.
-Our Databank is a community-driven, open-for-all database providing programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes.
-The Databank was developed as an NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}) and had the name ``NMRlipids Databank''~\cite{Kiirikki2024OverlayAll}.
-Beyond its focus on lipid bilayers, FAIRMD Lipids Databank has two key features that distinguish it from other emerging MD simulation databanks: overlay structure and quality evaluation.
-Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure.
-Quality evaluation enables force field development and the selection of the best force fields for a given application.
+
+%The FAIRMD Lipids Databank we present in this paper solves this problem by enabling systematic deposition of \textit{processed} SAXS data, ssNMR data, and simulated data, along with relevant metadata to connect experiments and simulations and reproduce data collection.
+%Our Databank is a community-driven, open-for-all database providing programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes.
+%The Databank was developed as an NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}) and had the name ``NMRlipids Databank''~\cite{Kiirikki2024OverlayAll}.
+%Beyond its focus on lipid bilayers, FAIRMD Lipids Databank has two key features that distinguish it from other emerging MD simulation databanks: overlay structure and quality evaluation.
+%Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure.
+%Quality evaluation enables force field development and the selection of the best force fields for a given application.
+
 
 While the original NMRlipids Databank is fully functional and has been used to evaluate lipid bilayer simulation quality~\cite {Kurki2024Solid-StateDehydration,Antila2024EvaluatingExperiments} and machine learning~\cite{Levine2025TheEvaluations}, its full potential has not been released due to suboptimal internal architecture and implementation.
-On the other hand, while it contained a certain amount of metadata, it was not enough to make proper interconnection with other scientific data repositories, such as LIPIDMAPS~\cite{Conroy2024}.
-Furthermore, while the Databank theoretically provided access to large amounts of data potentially useful for further data-driven approaches, only a few datasets were readily provided (area per lipid, membrane thickness, electron densities, X-ray scattering form factors, and NMR order parameters), and these were not in a standard format.
+On the other hand, metadata standards did not enable full interoperability with other repositories, such as LIPIDMAPS~\cite{Conroy2024}.
+%Furthermore, while the Databank theoretically provided access to large amounts of data potentially useful 
+For further data-driven approaches, the NMRlipids databank provided readily calculated area per lipids, membrane thicknesses, electron densities, X-ray scattering form factors, and NMR order parameters, but not in a standardized format that would be directly ready for machine learning.
 
-Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank, to highlight the improved findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data with lipid bilayers.
-The FAIRMD Lipids Databank includes several improvements over the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
-The codebase has been completely refined, providing more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation.
-Rich metadata now accompanies experiment and molecule entries to improve rapid accessibility of crucial data and interoperability with other databases.
-Datasets in a standardised format, ready for machine learning, are provided.
-These improvements also pave the way for extending the Databank to systems other than lipid bilayers, such as disordered proteins and lipid monolayers.
+Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank. It provides better findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data than the original NMRlipids databank.
+%The FAIRMD Lipids Databank includes several improvements over the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
+The complete refinement of the codebase provides more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation that facilitate the implementation of machine learning models and addition of new data.
+Better metadata for experiments and molecules improve rapid accessibility of crucial data and interoperability with other databases.
+Support for generating machine learning ready standardized datasets is provided and demonstrated for different applications. 
+%in a standardised format, ready for machine learning, are provided.
+The core principles of the original NMRlipids Databank, overlay structure, quality evaluation against experiments, full open access and community-driven development, are preserved.
+
+These improvements also pave the way for extending the Databank to systems other than lipid bilayers, such as disordered proteins and lipid monolayers. Moreover, the improved metadata descriptions for experimental data extend the value of the FAIRMD Lipids databank beyond MD simulations, making it an important resource for experimental data that are rarely collected in one place.
 
 
 \clearpage
@@ -437,7 +449,10 @@ Documentation describing project architecture, API, and CLI is auto-generated an
 
 \paragraph*{FAIRMD Production Datasets.} 
 
-Analysis of the outcomes of FAIRMD Lipids Databank can be performed completely without using any specific libraries because we distribute \textit{production datasets}. We publish them currently on the FAIRMD Kaggle page (\url{https://kaggle.com/fairmd/}). They are continuously deployed using \texttt{fairmd.lipids} API so that they keep synchronised with the underlying BilayerData database. Order Parameters data is indexed by the position of atoms in the SMILES representation of the lipid, so it can be processed using standard cheminformatic libraries like RDKit~\cite{greg_landrum_2026_19922430}.
+Analysis of the outcomes of FAIRMD Lipids Databank can be performed completely without using any specific libraries because we distribute \textit{production datasets}.
+We publish them currently on the FAIRMD Kaggle page (\url{https://kaggle.com/fairmd/}).
+They are continuously deployed using \texttt{fairmd.lipids} API so that they keep synchronised with the underlying BilayerData database.
+Order Parameters data is indexed by the position of atoms in the SMILES representation of the lipid, so it can be processed using standard cheminformatic libraries like RDKit~\cite{greg_landrum_2026_19922430}.
 
 The datasets have a hierarchical structure and can hardly be flattened for general purposes, so we used the HDF5 hierarchical format~\cite{The_HDF_Group_Hierarchical_Data_Format} that allows easy importing of dataframes into the code (Python, R, etc) while keeping the dataset file size compact.
 
@@ -544,7 +559,10 @@ If a simulation contains molecules that are not yet defined in the Databank, add
 
 
 
-The data-mining process \textbf{for experimental data} is currently more limited and assumes that both the metadata and the dataset are explicitly added by a contributor. Unlike simulations, raw experimental data cannot be processed directly by the Databank. Instead, the experimentalist is responsible for pre-processing the data and converting it into a compatible format. Despite its importance for reproducibility, raw data are rarely accessible for X-ray scattering data and NMR-derived data. We encourage the authors to provide raw data and the processing protocol, but currently do not require it.
+The data-mining process \textbf{for experimental data} is currently more limited and assumes that both the metadata and the dataset are explicitly added by a contributor. Unlike simulations, raw experimental data cannot be processed directly by the Databank.
+Instead, the experimentalist is responsible for pre-processing the data and converting it into a compatible format.
+Despite its importance for reproducibility, raw data are rarely accessible for X-ray scattering data and NMR-derived data.
+We encourage the authors to provide raw data and the processing protocol, but currently do not require it.
 
 \vspace{1mm}
 \textbf{Data curation} in the FAIRMD Lipids Databank is a semi-automated process: after the data-mining step,
@@ -556,8 +574,10 @@ before the data is merged into the main branch (see Contribution rules in \textt
 
 \vspace{1mm}
 Metadata is automatically validated against JSON schema when a new object is pull-requested --- it's applicable to molecules, simulations, and experiments.
-Quality control (QC) is integrated throughout the curation protocol. Automated validation steps include checks to ensure that the molecular mass matches the value computed from the provided InChI key, and that the mapping files are consistent and correctly formatted.
-For simulation data, additional protocol-specific validation is performed. For example, the equilibration time estimator tool~\cite{Buslaev2016} gives a characteristic time which must be significantly smaller than the simulation time.
+Quality control (QC) is integrated throughout the curation protocol.
+Automated validation steps include checks to ensure that the molecular mass matches the value computed from the provided InChI key, and that the mapping files are consistent and correctly formatted.
+For simulation data, additional protocol-specific validation is performed.
+For example, the equilibration time estimator tool~\cite{Buslaev2016} gives a characteristic time which must be significantly smaller than the simulation time.
 Where experimental data is available for comparison, the simulation results are also subjected to QC against experimental benchmarks.
 However, for simulations lacking experimental counterparts, comprehensive QC procedures are still under development.
 
@@ -569,7 +589,9 @@ In summary, the data-curation workflow combines automated validation, human over
 \paragraph*{Spatial profiles and form factors.}
 Starting from version 1.3, we use MAICoS (Molecular Analysis for Interfacial and Confined Systems)~\cite{loche:hal-04834788v1}, an open-source Python library for analysing molecular simulations, to compute spatial profiles across our database. MAICoS enables the extraction of density profiles (mass, charge, and electron density), orientation and dielectric profiles, and structure factors from trajectories generated by various simulation packages. Its modular design and support for multiple coordinate systems make it ideal for systematic processing of diverse lipid bilayer systems. The electron density profiles are particularly valuable as they directly contribute to form factor calculations, while water orientation and dielectric profiles provide additional structural characterisation for all systems in the Databank.
 
-\paragraph*{Order Parameter calculations.} The calculation of OP values is moved to a more efficient vectorised algorithm since version 1.2. The engine provides an interface that can be easily reused for any opened MDAnalysis Universe object. Although this engine is slower than the latest made-in-Rust \textit{gorder}~\cite{Bartos2025Gorder:Simulations}, it fully works through the MDAnalysis interface, so it works with all simulations that are supported by it and not only those of GROMACS type.
+\paragraph*{Order Parameter calculations.} The calculation of OP values is moved to a more efficient vectorised algorithm since version 1.2.
+The engine provides an interface that can be easily reused for any opened MDAnalysis Universe object.
+Although this engine is slower than the latest made-in-Rust \textit{gorder}~\cite{Bartos2025Gorder:Simulations}, it fully works through the MDAnalysis interface, so it works with all simulations that are supported by it and not only those of GROMACS type.
 
 \subsection{Update form factor quality estimation}
 
