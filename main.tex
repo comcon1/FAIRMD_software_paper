@@ -698,7 +698,24 @@ Next four datasets are calculated from the snapshot of the Databank by a semi-au
 
 Both ELECSIM and DIELSIM are computed by MAICoS~\cite{loche:hal-04834788v1} using the internal \texttt{fairmd.lipids} API, but they are not stored in the main database as core characterisation properties. The overview of these datasets is given in \Cref{fig:ds:maicos}A. Note that this data is particularly sensitive to solution composition, namely to both ionic strength and ion adsorption on the membrane--water interface (\Cref{fig:ds:maicos}B,C). Thus, we store the anchor together with profiles, as the membrane center is not a good anchor for the surfaces.
 
-TEFFSIM dataset was created utilising the databank API in a custom script as correlation functions are costly to calculate and not stored in the main database. Also due to the cost, some large trajectories were excluded from the calculation. The quantification of the correlation functions and the effective correlation times follow the strategy outlined in~\cite{AntilaBenchmarking}. The dataset is accompanied by a notebook describing the calculation of R1 relaxation rates at the desired frequency from the correlation functions. This outlines a potential direction for further processing the data. The range of effective correlation times included in the dataset is visualised in the SI figures~\ref{fig:si_teff}.
+TEFFSIM dataset was created utilising the databank API in a custom script as correlation functions are costly to calculate and not stored in the main database.
+Also due to the cost, some large trajectories were excluded from the calculation.
+The quantification of the correlation functions and the effective correlation times follow the strategy outlined in~\cite{AntilaBenchmarking}.
+The dataset is accompanied by a notebook describing the calculation of R1 relaxation rates at the desired frequency from the correlation functions (\href{notebook at kaggle.com}{https://www.kaggle.com/code/fairmd/r1-correlation-analysis}) that outlines a potential direction for further processing the data.
+
+TEFFSIM dataset significantly increase the completeness of the information about molecule conformations at atomic level comparing to originally stored OP data.
+\Cref{fig:op-teff} shows both OP and TEFF (effective correlation time) values for the atoms around the glycerophospholipid molecular center, i.e., central glycerol + C$_2$ atom of the fatty acids.
+It is evident that correlation between TEFF and OP is very low (if even exist), so these two quantities constitute different conformational properties of the molecular segment.
+
+\begin{figure*}[hbt!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/pl-center-op-teff.pdf}
+    \caption{\label{fig:op-teff}
+    \textbf{C--H order parameters and fitted effective correlation times of CH bonds of phosphoglycerol centers.}
+    Each point represents the values for an averaged C--H bond of a lipid molecule in one simulation.
+    Colours identify the carbon site, and circles and triangles denote the proton with lower or higher OP value, respectively, for sites with two non-equivalent protons.
+    }
+\end{figure*}
 
 
 The datasets allow statistical inference from explanatory variables to response variables. \Cref{tab:dsdesign} demonstrates possible statistical designs.
