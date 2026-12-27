@@ -430,7 +430,7 @@ All entities also receive persistent identifiers (PID) via \href{https://registr
 \paragraph*{Use cases and documentation.}
 
 The original project of NMRlipids Databank provided a repository for use cases (\texttt{NMRLipids/databank-templates}), and we continue this practice so that everyone can find easy-to-run snippets to run in whatever environment.
-It naturally runs in the Colab environment, now when the code is delivered with a dedicated \texttt{fairmd.lipids} package, it becomes easier to run it in a containerised environment on clusters (like LUMI by CSC --- IT Centre for Science, Finland).
+It naturally runs in the Colab environment; now, when the code is delivered with a dedicated \texttt{fairmd.lipids} package, it becomes easier to run it in a containerised environment on public HPC clusters (like LUMI by CSC --- IT Centre for Science, Finland) as well.
 
 Documentation describing project architecture, API, and CLI is auto-generated and available at \url{https://nmrlipids.github.io} and is versioned via RTD --- Read the Docs platform.
 
@@ -534,12 +534,11 @@ experimental data, reflecting the distinct nature and availability of these data
 \vspace{1mm}
 
 \textbf{For MD simulations}, the primary sources are raw MD trajectory files, which can be deposited on Zenodo.
-To initiate the mining process, the contributor must fill out a submission form that provides essential metadata and
-lists all molecules present in the simulation. Once this information is complete and all molecules are recognised by
-the Databank, the subsequent mining and processing steps are fully automated via CLI and GitHub actions. 
+To initiate the mining process, the contributor must fill out a submission form that provides essential metadata and lists all molecules present in the simulation.
+Once this information is complete and all molecules are recognised by the Databank, the subsequent mining and processing steps are fully automated via CLI and GitHub Actions.
 The upload portal, \texttt{NMRlipids/UploadPortal}, provides a graphical online interface that enables the addition of
-metadata into the Databank. This substantially streamlines the original NMRlipids databank data addition,
-where this information was directly committed into the Git repository.
+metadata into the Databank.
+This substantially streamlines the original NMRlipids Databank data addition, where this information was directly committed into the Git repository.
 
 
 If a simulation contains molecules that are not yet defined in the Databank, additional manual work is required to define these new molecular entities before automation can proceed (see \href{https://databank.readthedocs.io/FAIRMD_lipids/contrib/addingMolecule.html}{Adding a new molecule}). The Databank is designed to be inclusive: any simulation of lamellar systems is eligible for inclusion. The system is flexible enough to accommodate not only lipid-composed systems but also bilayers containing other membrane-associated molecules, such as surfactants---there are, for example, systems containing $\beta$-octyl-glycoside, dihexadecyldimethylammonium, and C20 $n$-alcane.
@@ -555,12 +554,12 @@ We encourage the authors to provide raw data and the processing protocol, but cu
 \textbf{Data curation} in the FAIRMD Lipids Databank is a semi-automated process: after the data-mining step,
 which includes consistency checks under the shell, each new data submission is reviewed and approved by a designated
 member of the NMRlipids organisation, who is responsible for verifying that metadata entries are correct and complete
-before the data is merged into the main branch (see Contribution rules in \texttt{BilayerData} repository).
+before the data is merged into the main branch (see Contribution rules in the \texttt{BilayerData} repository).
 
 
 
 \vspace{1mm}
-Metadata is automatically validated against JSON schema when a new object is pull-requested --- it's applicable to molecules, simulations, and experiments.
+Metadata is automatically validated against JSON schema when a new object is pull-requested; this applies to molecules, simulations, and experiments.
 Quality control (QC) is integrated throughout the curation protocol.
 Automated validation steps include checks to ensure that the molecular mass matches the value computed from the provided InChI key, and that the mapping files are consistent and correctly formatted.
 For simulation data, additional protocol-specific validation is performed.
@@ -591,7 +590,8 @@ Starting from version 1.5.1, FAIRMD Lipids uses the following equation for the f
     Q_{FF} = Q_\mathrm{distance} \cdot Q_\mathrm{certainty} \cdot Q_\mathrm{confidence}
     \label{eq:ffq}
 \end{equation}
-where $Q_\mathrm{distance}$ measures how far the first cusp is, $Q_\mathrm{certainty}$ measures how precise the measurements of the position of the cusp are, and $Q_\mathrm{confidence}$ measures the statistical confidence. All three values are on a $[0,1]$ scale, so they can be multiplied to obtain the final $[0,1]$-scaled quality value. The measures are computed by simple equations:
+where $Q_\mathrm{distance}$ measures how far the first cusp is, $Q_\mathrm{certainty}$ measures how precise the measurements of the position of the cusp are, and $Q_\mathrm{confidence}$ measures the statistical confidence. All three values are on a $[0,1]$ scale, so they can be multiplied to obtain the final $[0,1]$-scaled quality value.
+The measures are computed by simple equations:
 \begin{equation}
 \begin{aligned}
     &Q_\mathrm{distance} = \exp{\left(-\frac{(x_e - x_s)^2}{\Delta_\mathrm{ff}^2}\right)} \\
