@@ -183,11 +183,15 @@ Alexey M. Nesterenko\textit{$^z$}}$^{\ast}$ \\
 
 \includegraphics{head_foot/dates} & \noindent\normalsize{
 %50-250 w; currently 212 w
-The FAIRMD Lipids Project (formerly NMRlipids Databank) is a platform that integrates experimental data with molecular simulations of lipid bilayers, providing an integrative, verified approach in structural chemistry of artificial biomembranes [Kiirikki \textit{et al., Nat. Comm.}, 2024, \textbf{15}, 1136]. Publicly available simulation data is pre-processed into \textit{computed properties}, which are then stored and compared to the corresponding properties extracted from the experimental datasets.
+The FAIRMD Lipids Project (formerly NMRlipids Databank) is a platform that integrates experimental data with molecular simulations of lipid bilayers, providing an integrative, verified approach in structural chemistry of artificial biomembranes [Kiirikki \textit{et al., Nat.Comm.}, 2024, \textbf{15}, 1136].
+Publicly available simulation data are pre-processed into \textit{computed properties}, which are then stored and compared to the corresponding properties extracted from the experimental datasets.
 Here, we report the next development milestone of the project, which is now published as a ready-to-use package \texttt{fairmd-lipids}. We outline IT solutions providing the project functionality that enables stable and effective work with the repository by utilising mostly publicly available services.
 From this version, the API provides dielectric and water orientational profile computation by integration with \href{https://www.maicos-analysis.org/}{MAICoS} analysis module.
-Our architecture can be easily expanded to cover different types of systems. The only requirement is a clear procedure for extracting the experimentally measured property from a simulation. We demonstrate here such an expansion of Databank to lipid monolayers.
-An essential outcome of the Databank is the provision of high-quality datasets on lipid bilayers, which can be utilised for training and testing machine-learning models. FAIRMD Lipids provides metadata for all molecules, which enables annotation for all datasets. From this version, Databank-provided datasets have an additional cheminformatical dimension, allowing the exploration of structure-functional relationships.
+Our architecture can be easily expanded to cover different types of systems.
+The only requirement is a clear procedure for extracting the experimentally measured property from a simulation. We demonstrate here such an expansion of Databank to lipid monolayers.
+An essential outcome of the Databank is the provision of high-quality datasets on lipid bilayers, which can be utilised for training and testing machine-learning models.
+FAIRMD Lipids provides metadata for all molecules, which enables annotation for all datasets.
+From this version, Databank-provided datasets have an additional cheminformatical dimension, allowing the exploration of structure-functional relationships.
 } \\
 \end{tabular}
 
@@ -226,46 +230,29 @@ An essential outcome of the Databank is the provision of high-quality datasets o
 \section{Introduction}
 
 
-Recent progress in structural biology relies to a great extent on the continuous accurate gathering of structural information from scattering and NMR experiments perfomred by the RCSB consortium~\cite{Berman2007TheData}, which has enabled the development of alphafold and other models for folded proteins~\cite{Jumper2021,Abramson2024,baek2021rosettafold}.
-However, lipid bilayers, the main structural component of cell membranes, remain beyond the reach of these approaches. Under biologically relevant conditions, lipids are in a fluid state and lack a fixed three-dimensional structure, and no well-established methods exist to determine their highly dynamic conformational ensembles.
-%not as well-structured macromolecular assemblies as proteins; 
-%however, their structural behaviour attracts the same level of interest because it shapes all processes occurring within the membrane environment.
-Lipid bilayers can be studied effectively by combining small-angle X-ray scattering (SAXS), solid-state nuclear magnetic resonance (ssNMR), and molecular dynamics (MD) simulations~\cite{ollila16}. 
+Recent progress in structural biology relies to a great extent on the continuous accurate gathering of structural information from scattering and NMR experiments perfomred by the RCSB consortium~\cite{Berman2007TheData}, which has enabled the development of AlphaFold and other models for folded proteins~\cite{Jumper2021,Abramson2024,baek2021rosettafold}.
+However, lipid bilayers, the main structural component of cell membranes, remain beyond the reach of these approaches.
+Under biologically relevant conditions, lipids are in a fluid state and lack a fixed three-dimensional structure, and no well-established methods exist to determine their highly dynamic conformational ensembles.
+Lipid bilayers can be studied effectively by combining small-angle X-ray scattering (SAXS), solid-state nuclear magnetic resonance (ssNMR), and molecular dynamics (MD) simulations~\cite{ollila16}.
 
-The NMRlipids Databank, developed in the NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}), provides openly accessible MD simulations that are evaluated against experimental NMR and scattering data~\cite{Kiirikki2024OverlayAll}. These simulations can used to find experimentally validated conformational ensembles of lipid bilayers, but more data are needed to extend its coverage of lipid types and bilayer compositions. X-ray scattering databases already exist for easy data sharing with minimal curation (Simple 
-Scattering~\cite{Kim2024SAXS}) and SAXS data of proteins and other macromolecules (SASBDB~\cite{Kikhney2020SASBDB:Data}) , but not for lipid bilayer data.
-Repositories for ssNMR data 
-also exist~\cite{Hoch2023BiologicalBank, Kang2020CCMRD:Carbohydrates,Steinbeck2023NFDI4ChemAChemistry}, but they 
-%On the one hand, they 
-%focus on reporting chemical shifts
-%that are not very relevant for describing lipid bilayer structure; on the other hand, they lack relevant metadata specific to lipid structures.
-%Recently established NMRxive provides a good repository for source NMR data, including solid-state data~\cite{Steinbeck2023NFDI4ChemAChemistry}; however, it 
-do not yet provide access to assigned CH order parameters that are essential for finding the most realistic MD simulations. 
+The NMRlipids Databank, developed in the NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}), provides openly accessible MD simulations that are evaluated against experimental NMR and scattering data~\cite{Kiirikki2024OverlayAll}.
+These simulations can be used to find experimentally validated conformational ensembles of lipid bilayers, but more data are needed to expand their coverage across lipid types and bilayer compositions.
+X-ray scattering databases already exist for easy data sharing with minimal curation (Simple Scattering~\cite{Kim2024SAXS}) and SAXS data of proteins and other macromolecules (SASBDB~\cite{Kikhney2020SASBDB:Data}), but not for lipid bilayer data.
+Repositories for ssNMR data also exist~\cite{Hoch2023BiologicalBank, Kang2020CCMRD:Carbohydrates,Steinbeck2023NFDI4ChemAChemistry}, but they do not yet provide access to assigned CH order parameters, which are essential for finding the most realistic MD simulations. 
 A repository of molecular simulations has also become available recently~\cite{Amaro2025TheSimulations}, but it does not contain data for lipids beyond the NMRlipids content and does not provide 
-%; however, it's a general-purpose repository that is well suited for raw data, but lacks 
 specific metadata related to lipid simulations or quality evaluation against experiments.
-Finally, many places exist for structural data on lipid bilayers, but all lack the metadata needed to work with the data efficiently.
-
-%The FAIRMD Lipids Databank we present in this paper solves this problem by enabling systematic deposition of \textit{processed} SAXS data, ssNMR data, and simulated data, along with relevant metadata to connect experiments and simulations and reproduce data collection.
-%Our Databank is a community-driven, open-for-all database providing programmatic access to quality-evaluated atom-resolution molecular dynamics simulations of artificial lipid membranes.
-%The Databank was developed as an NMRlipids Open Collaboration project (\url{https://nmrlipids.blogspot.com}) and had the name ``NMRlipids Databank''~\cite{Kiirikki2024OverlayAll}.
-%Beyond its focus on lipid bilayers, FAIRMD Lipids Databank has two key features that distinguish it from other emerging MD simulation databanks: overlay structure and quality evaluation.
-%Overlay structure enables efficient upcycling of MD simulations for data-driven and ML applications with minimal investment in new infrastructure.
-%Quality evaluation enables force field development and the selection of the best force fields for a given application.
-
+Finally, many places exist for structural data on lipid bilayers, but all lack the metadata needed to use the data further efficiently.
 
 While the original NMRlipids Databank is fully functional and has been used to evaluate lipid bilayer simulation quality~\cite {Kurki2024Solid-StateDehydration,Antila2024EvaluatingExperiments} and machine learning~\cite{Levine2025TheEvaluations}, its full potential has not been released due to suboptimal internal architecture and implementation.
 On the other hand, metadata standards did not enable full interoperability with other repositories, such as LIPIDMAPS~\cite{Conroy2024}.
-%Furthermore, while the Databank theoretically provided access to large amounts of data potentially useful 
-For further data-driven approaches, the NMRlipids databank provided readily calculated area per lipids, membrane thicknesses, electron densities, X-ray scattering form factors, and NMR order parameters, but not in a standardized format that would be directly ready for machine learning.
+For further data-driven approaches, the NMRlipids Databank provided readily calculated area per lipid, membrane thicknesses, electron densities, X-ray scattering form factors, and NMR order parameters, but not in a standardised format that would be directly ready for machine learning.
 
-Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank. It provides better findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data than the original NMRlipids databank.
-%The FAIRMD Lipids Databank includes several improvements over the original NMRlipids Databank, while retaining the original overlay philosophy and quality evaluation.
-The complete refinement of the codebase provides more flexible and stable infrastructure with unit tests, improved API functions, an upload portal, and documentation that facilitate the implementation of machine learning models and addition of new data.
-Better metadata for experiments and molecules improve rapid accessibility of crucial data and interoperability with other databases.
-Support for generating machine learning ready standardized datasets is provided and demonstrated for different applications. 
-%in a standardised format, ready for machine learning, are provided.
-The core principles of the original NMRlipids Databank, overlay structure, quality evaluation against experiments, full open access and community-driven development, are preserved.
+Here, we present a new version of the NMRlipids Databank, rebranded as FAIRMD Lipids Databank.
+It provides better findability, accessibility, interoperability, and reusability (FAIR)~\cite{Wilkinson2016TheStewardship} of simulation and experimental data than the original NMRlipids Databank.
+The complete refinement of the codebase provides a more flexible and stable infrastructure with unit tests, improved API architecture, an upload portal, and documentation that facilitate the implementation of machine learning models and the addition of new data.
+Better metadata for experiments and molecules improves rapid accessibility of crucial data and interoperability with other databases.
+Support for generating machine-learning-ready standardised datasets is provided and demonstrated for different applications. 
+The core principles of the original NMRlipids Databank---overlay structure, quality evaluation against experiments, full open access and community-driven development---are preserved.
 
 These improvements also pave the way for extending the Databank to systems other than lipid bilayers, such as disordered proteins and lipid monolayers. Moreover, the improved metadata descriptions for experimental data extend the value of the FAIRMD Lipids databank beyond MD simulations, making it an important resource for experimental data that are rarely collected in one place.
 
@@ -351,7 +338,7 @@ As the Databank possesses the overlay structure, i.e., stores \textit{only proce
 In the original NMRlipids Databank, the on-disk database was included in the same repository as the code. It is now separated into a different repository called \texttt{BilayerData}. The auxiliary repository \texttt{UserData} is an official intermediate fork of BilayerData.
 It receives simulations from the Simulation Addition Web-form, processes them using a cloud runner, and passes them to the main database \texttt{BilayerData} (\Cref{fig:simuDF}).
 
-To store the metadata, we use YAML files, which are validated against a defined JSON-Schema through continuous integration actions.
+To store the metadata, we use YAML files, which are validated against a defined JSON schema through continuous integration actions.
 All schemas for data are available from the documentation site:
 
 \begin{enumerate}[noitemsep,topsep=2pt]
@@ -437,24 +424,24 @@ The interface has been implemented using the Laravel (\url{https://laravel.com/}
 The GitHub database (\texttt{NMRlipids/BilayerData}) serves as the data source.
 The website allows users to search for and view simulations and experiments, including visualisation of core characterisation properties (order parameters, form factors, densities, and area-per-lipid).
 The site also provides graphical comparisons of experiments with simulations and the results of quality assessments.
-General, molecule and experimental dataset, as well as simulation dataset metadata, are exposed through the web-interface as semantically enhanced JSON-LD following the \url{bioschema.org} standard~\cite{gray2017bioschemas} for improved findability.
-All entities also receive persistent identifiers (PID) via \href{https://registry.identifiers.org/registry/fairmd.lipids}{identifiers.org}~\cite{IdentifiersOrg2018} which are also used for cross-references from LIPID MAPS\sffamily\textregistered to FAIRMD.
+General, molecule and experimental dataset, as well as simulation dataset metadata, are exposed through the web interface as semantically enhanced JSON-LD following the \url{bioschema.org} standard~\cite{gray2017bioschemas} for improved findability.
+All entities also receive persistent identifiers (PID) via \href{https://registry.identifiers.org/registry/fairmd.lipids}{identifiers.org}~\cite{IdentifiersOrg2018}, which are also used for cross-references from LIPID MAPS\sffamily\textregistered to FAIRMD.
 
 \paragraph*{Use cases and documentation.}
 
-The original project of NMRlipids Databank provided a repository for use-cases (\texttt{NMRLipids/databank-templates}), and we continue this practice so that everyone can find easy-to-run snippets to run in whatever environment.
+The original project of NMRlipids Databank provided a repository for use cases (\texttt{NMRLipids/databank-templates}), and we continue this practice so that everyone can find easy-to-run snippets to run in whatever environment.
 It naturally runs in the Colab environment, now when the code is delivered with a dedicated \texttt{fairmd.lipids} package, it becomes easier to run it in a containerised environment on clusters (like LUMI by CSC --- IT Centre for Science, Finland).
 
-Documentation describing project architecture, API, and CLI is auto-generated and available at \url{https://nmrlipids.github.io} and is versioned via RTD --- Read-the-Docs platform.
+Documentation describing project architecture, API, and CLI is auto-generated and available at \url{https://nmrlipids.github.io} and is versioned via RTD --- Read the Docs platform.
 
 \paragraph*{FAIRMD Production Datasets.} 
 
-Analysis of the outcomes of FAIRMD Lipids Databank can be performed completely without using any specific libraries because we distribute \textit{production datasets}.
+Analysis of the outcomes of the FAIRMD Lipids Databank can be performed completely without using any specific libraries because we distribute \textit{production datasets}.
 We publish them currently on the FAIRMD Kaggle page (\url{https://kaggle.com/fairmd/}).
-They are continuously deployed using \texttt{fairmd.lipids} API so that they keep synchronised with the underlying BilayerData database.
-Order Parameters data is indexed by the position of atoms in the SMILES representation of the lipid, so it can be processed using standard cheminformatic libraries like RDKit~\cite{greg_landrum_2026_19922430}.
+They are continuously deployed using the \texttt{fairmd.lipids} API so that they keep synchronised with the underlying BilayerData database.
+Order Parameters data is indexed by the position of atoms in the SMILES representation of the lipid, so it can be processed using standard cheminformatics libraries like RDKit~\cite{greg_landrum_2026_19922430}.
 
-The datasets have a hierarchical structure and can hardly be flattened for general purposes, so we used the HDF5 hierarchical format~\cite{The_HDF_Group_Hierarchical_Data_Format} that allows easy importing of dataframes into the code (Python, R, etc) while keeping the dataset file size compact.
+The datasets have a hierarchical structure and can hardly be flattened for general purposes, so we used the HDF5 hierarchical format~\cite{The_HDF_Group_Hierarchical_Data_Format} that allows easy importing of dataframes into the code (Python, R, etc.) while keeping the dataset file size compact.
 
 
 \section{Implementation details}
@@ -465,7 +452,7 @@ As we already mentioned, FAIRmd Lipids Databank does not store the raw data, so 
 
 We store raw data neither for experiments nor for simulations; however, the pointer to the raw MD data is obligatory, as the databank management system continuously uses raw data to maintain the core characterisation data if there are any changes in the processing pipelines.
 
-The project offers easy access to simulations, namely, our API has a dedicated \texttt{UniverseConstructor} class that can be easily utilised to download underlying raw MD data and/or build a \texttt{Universe} object---a basic MDAnalysis~\cite{Gowers2019MDAnalysis} entity for analysing simulations in Python. This behaviour was invented previously in the old NMRlipids Databank as a function called \texttt{system2mdanalysis\_universe}, but was crucially refactored for more flexible usage. More robust communication with Zenodo, described in \textit{fairmd.lipids.databankio}, supports both retries in case of a connection ``blink'' and resuming file download on crash.
+The project offers easy access to simulations; namely, our API has a dedicated \texttt{UniverseConstructor} class that can be easily utilised to download underlying raw MD data and/or build a \texttt{Universe} object---a basic MDAnalysis~\cite{Gowers2019MDAnalysis} entity for analysing simulations in Python. This behaviour was invented previously in the old NMRlipids Databank as a function called \texttt{system2mdanalysis\_universe}, but was crucially refactored for more flexible usage. More robust communication with Zenodo, described in \textit{fairmd.lipids.databankio}, supports both retries in case of a connection ``blink'' and resuming file download on crash.
 
 
 \subsection{Databank-management system}
@@ -501,11 +488,11 @@ Recompute quality values &
 The CLI inherits behaviour from the legacy NMRlipids Databank project (except for the scripts for schema validation). However, in the old version, these scripts were supposed to be run manually by a contributor before committing to the repository.
 \vspace{2mm}
 
-As we said, the responsibility for managing the Databank is encoded in \texttt{fairmd.lipids} package, so it is apparently aware of the database schema. The Databank database must be organised in a specific folder structure and contain metadata of a special type. The easiest way to familiarise yourself with this structure is to look at the \textit{ToyData}, a minimal example included in a Python package to illustrate the expected data structure. It contains very small trajectories and just a few molecules. This toy data is actively used in project unit testing (see \href{https://databank.readthedocs.io/stable/miscsrc/unittesting.html}{the testing documentation}). 
+As we said, the responsibility for managing the Databank is encoded in the \texttt{fairmd.lipids} package, so it is apparently aware of the database schema. The Databank database must be organised in a specific folder structure and contain metadata of a special type. The easiest way to familiarise yourself with this structure is to look at the \textit{ToyData}, a minimal example included in a Python package to illustrate the expected data structure. It contains very small trajectories and just a few molecules. This toy data is actively used in project unit testing (see \href{https://databank.readthedocs.io/stable/miscsrc/unittesting.html}{the testing documentation}). 
 
 \subsection{Continuous deployment}
 
-The main API package of the project is registered in the Python package index with the name \href{https://pypi.org/project/fairmd-lipids/}{fairmd-lipids} where releases are deployed with the publication of every new tag.
+The main API package of the project is registered in the Python package index with the name \href{https://pypi.org/project/fairmd-lipids/}{fairmd-lipids}, where releases are deployed with the publication of every new tag.
 It continuously deploys the versioned documentation to \url{https://databank.readthedocs.io}.
 The web portal \url{https://lipids.fairmd.org} is continuously deployed from both the package repository \texttt{NMRlipids/BilayerUI\_laravel}
 and database repository, \texttt{NMRlipids/BilayerData}.
@@ -539,7 +526,7 @@ experimental data, reflecting the distinct nature and availability of these data
   Pink-filled boxes located inside the Databank pane represent data pieces accumulated and stored inside the Databank.
   Dashed arrows indicate that formatted experimental data are prepared by hand.
   Cycling nodes indicate automated procedures: (\textit{a}) simulation addition, (\textit{b}) pairing and quality evaluation.
-  Acquiring the experimental data (\textit{c}) , in contrast, remains manual.
+  Acquiring the experimental data (\textit{c}), in contrast, remains manual.
   }
   \label{fig:dataflow}
 \end{figure}
