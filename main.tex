@@ -27,7 +27,7 @@
 %\usepackage{opensans}
 %\usepackage{charter}
 \usepackage[T1]{fontenc}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[dvipsnames]{xcolor}
 \usepackage{setspace}
 \usepackage[compact]{titlesec}
 \usepackage{hyperref}
@@ -517,7 +517,7 @@ experimental data, reflecting the distinct nature and availability of these data
     \label{fig:simuDF}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
   \includegraphics[width=14cm]{figures/databank-structure}
   \caption{
@@ -605,8 +605,13 @@ where $x_e \pm \sigma_e$ is the value-error pair for experimental position of th
 The error of the cusp position ($x_{e,s}$) is determined from the covariance of the parabolic fit of the FF curve in the 0.03~$\text{\AA}$-vicinity of the cusp.
 Parameters of the fit and covariance matrix are determined by \texttt{scipy.optimize.curve\_fit} method that uses the Levenberg-Marquardt method.
 It accounts for both potential inaccuracies in peak detection due to noisy data points and the Y-axis error provided with the experimental or simulated FF-curve.
+
 The relationship between the legacy and new quality estimates after reevaluation of the same simulation--experiment pairings is shown in \Cref{fig:s:ff-quality}.
-The figure clearly shows no one-to-one relationship between the old and new scores because the old score did not account for the uncertainty of the cusp position.
+The figure clearly shows that despite a high correlation (Spearman rank correlation 0.81), there is no one-to-one relationship between the old and new scores because the old score did not account for the uncertainty of the cusp position.
+At the same time, the highest-quality part of the ranking remains relatively stable after the update.
+In a reevaluation of 293 identical simulation--experiment pairings, the legacy and new rankings shared 8 of the top 10 systems and 14 of the top 20 systems when the best pairing per system was used.
+Nevertheless, the new definition can change the order of individual high-ranking systems when their cusp-position uncertainties or statistical consistency differ, which is information not available to the legacy distance-only measure.
+We believe that the new measure is preferable because it distinguishes close cusp positions that are precisely and statistically consistent from close positions that are poorly determined.
 
 \clearpage
 \section{Outcomes}
